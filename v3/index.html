@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VACS Compressors | Mockup 3: The Workshop</title>
+<link rel="icon" href="../assets/vacs-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#005CAF;--blue-l:#1f7fd6;--ink:#121212;--coal:#1b1d20;--steel:#2a2e33;--orange:#F26B1D;--white:#fff;--fog:#b8c0c8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--ink);color:var(--white);font-size:16.5px;line-height:1.55;padding-bottom:64px}
+h1,h2,h3,.disp{font-family:"Barlow Condensed","Barlow Semi Condensed",Arial,sans-serif;font-weight:800;text-transform:uppercase;line-height:.92;margin:0;letter-spacing:.005em}
+h1{font-size:clamp(3.2rem,9.2vw,8rem)}
+h2{font-size:clamp(2.3rem,5.4vw,4.4rem)}
+h3{font-size:1.7rem;line-height:1}
+p{margin:0 0 1em}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+.o{color:var(--orange)}
+.kick{font-family:"Barlow Semi Condensed";font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:.86rem;color:var(--orange);margin-bottom:14px;display:block}
+
+.review{background:#000;color:#fff;font-size:.8rem;padding:8px 16px;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.review b{color:#ffd9c2}
+.review a{color:#fff;text-decoration:none;border:1px solid #555;padding:2px 11px}
+.review a.on{background:#fff;color:#121212;border-color:#fff}
+
+.dead{background:var(--orange);color:#121212;font-family:"Barlow Semi Condensed";font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.95rem}
+.dead .wrap{display:flex;gap:18px;justify-content:center;align-items:center;padding-top:8px;padding-bottom:8px;flex-wrap:wrap;text-align:center}
+.dead b{background:#121212;color:#fff;padding:2px 10px;font-variant-numeric:tabular-nums}
+.dead a{text-decoration:underline}
+
+header.site{position:sticky;top:0;z-index:40;background:var(--ink);border-bottom:1px solid #33383e}
+header.site .wrap{display:flex;align-items:center;gap:24px;padding-top:10px;padding-bottom:10px}
+.plate{background:#fff;padding:6px 12px;display:inline-block}
+.plate img{height:40px}
+nav{display:flex;gap:24px;font-family:"Barlow Semi Condensed";font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.95rem}
+nav a{text-decoration:none;color:var(--fog)}
+nav a:hover{color:#fff}
+.tel{margin-left:auto;font-family:"Barlow Condensed";font-weight:800;font-size:2rem;text-decoration:none;line-height:1}
+.tel small{display:block;font-family:Inter;font-weight:500;font-size:.66rem;letter-spacing:.12em;color:var(--fog);text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#121212;font-family:"Barlow Semi Condensed";font-weight:700;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;padding:15px 24px;font-size:1.05rem;border:0;cursor:pointer;transition:transform .16s cubic-bezier(.3,1.6,.5,1),background .16s}
+.btn:hover{transform:translate(3px,-3px);background:#ff8a45}
+.btn.w{background:#fff}
+.btn.b{background:var(--blue);color:#fff}
+.btn.out{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+
+.hero{position:relative;overflow:hidden;padding:84px 0 170px;background:#0c0d0f}
+.hero::before{content:"";position:absolute;inset:0;background:url(../assets/plantroom-wide.jpg) center/cover;filter:grayscale(1) contrast(1.15) brightness(.42)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,18,18,.96) 18%,rgba(0,92,175,.5) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hero h1 span{display:block}
+.hero p{max-width:56ch;font-size:1.15rem;color:#dfe5ea;margin:26px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.chips span{border:1px solid #58616a;padding:7px 13px;font-size:.84rem;font-family:"Barlow Semi Condensed";font-weight:600;text-transform:uppercase;letter-spacing:.08em;background:rgba(18,18,18,.5)}
+.ph{position:absolute;right:20px;top:16px;z-index:3;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.7);padding:4px 9px;color:var(--fog)}
+
+.tiles{position:relative;z-index:5;margin-top:-110px}
+.tiles .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.tile{background:var(--coal);padding:28px 24px 26px;text-decoration:none;border-right:1px solid #33383e;border-top:5px solid var(--orange);min-height:210px;display:flex;flex-direction:column;transition:background .16s,transform .16s cubic-bezier(.3,1.6,.5,1)}
+.tile:last-child{border-right:0}
+.tile:hover{background:var(--blue);transform:translateY(-8px)}
+.tile small{font-family:"Barlow Semi Condensed";font-weight:600;letter-spacing:.14em;color:var(--orange);text-transform:uppercase}
+.tile:hover small{color:#fff}
+.tile h3{margin:10px 0 10px}
+.tile p{font-size:.93rem;color:var(--fog);margin:0}
+.tile:hover p{color:#e3eefa}
+.tile .go{margin-top:auto;padding-top:16px;font-family:"Barlow Condensed";font-weight:800;font-size:1.5rem;transition:transform .16s}
+.tile:hover .go{transform:translateX(8px)}
+
+section{padding:96px 0}
+.nums{background:var(--blue);padding:0}
+.nums .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.nums div{padding:44px 24px;border-right:1px solid rgba(255,255,255,.25)}
+.nums div:last-child{border-right:0}
+.nums b{font-family:"Barlow Condensed";font-weight:800;font-size:clamp(3.4rem,6vw,5.6rem);line-height:.85;display:block}
+.nums span{font-family:"Barlow Semi Condensed";font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.92rem;color:#d6e8fa}
+
+.brands{background:#fff;color:var(--ink)}
+.brands .head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:38px}
+.brands .head p{font-size:1.1rem;color:#3a424a;margin:0}
+.wall{display:grid;grid-template-columns:repeat(6,1fr);border-top:3px solid var(--ink);border-left:1px solid #cfd5db}
+.wall span{padding:20px 12px;border-right:1px solid #cfd5db;border-bottom:1px solid #cfd5db;font-family:"Barlow Condensed";font-weight:700;text-transform:uppercase;font-size:1.25rem;text-align:center;transition:background .16s,color .16s}
+.wall span:hover{background:var(--ink);color:#fff}
+.small{font-size:.8rem;color:#6a747e;margin-top:14px}
+
+.svc{background:var(--coal)}
+.svc .g{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:start}
+.pic{position:relative;clip-path:polygon(0 0,100% 0,100% 88%,86% 100%,0 100%)}
+.pic img{width:100%;height:540px;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.pic::after{content:"";position:absolute;inset:0;background:var(--blue);mix-blend-mode:multiply;opacity:.55}
+details{border-top:2px solid #40464d}
+details:last-of-type{border-bottom:2px solid #40464d}
+summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;align-items:center;gap:18px;font-family:"Barlow Condensed";font-weight:800;text-transform:uppercase;font-size:1.9rem;line-height:1}
+summary::-webkit-details-marker{display:none}
+summary i{font-style:normal;color:var(--orange);font-size:1.1rem;font-family:"Barlow Semi Condensed";width:30px}
+summary::after{content:"+";margin-left:auto;color:var(--orange);font-size:2rem;transition:transform .16s}
+details[open] summary::after{transform:rotate(45deg)}
+details[open] summary{color:var(--orange)}
+details p{color:var(--fog);padding:0 0 22px 48px;margin:0;max-width:60ch}
+
+.grant{padding:0;background:var(--ink)}
+.grant .g{display:grid;grid-template-columns:1fr 1fr}
+.grant .l{background:var(--blue);padding:84px 54px;clip-path:polygon(0 0,100% 0,92% 100%,0 100%)}
+.grant .l p{color:#e3eefa;font-size:1.08rem;max-width:48ch;margin:22px 0 26px}
+.grant .r{padding:84px 28px 84px 54px;display:grid;gap:0;align-content:center}
+.fact{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;border-top:1px solid #40464d;padding:20px 0}
+.fact:last-of-type{border-bottom:1px solid #40464d}
+.fact b{font-family:"Barlow Condensed";font-weight:800;font-size:3.6rem;line-height:.85;color:var(--orange);min-width:190px}
+.fact span{color:var(--fog)}
+.origin{font-size:.86rem;color:#8d98a3;margin-top:22px}
+
+.where{background:#fff;color:var(--ink)}
+.where .g{display:grid;grid-template-columns:1fr 1.15fr;gap:54px;align-items:center}
+.map{background:var(--ink);color:#fff;padding:26px;position:relative}
+.map svg{width:100%;height:auto;display:block}
+.map text{font-family:"Barlow Semi Condensed";font-weight:600;font-size:13px;fill:#fff;text-transform:uppercase;letter-spacing:.08em}
+.dot{fill:var(--orange)}
+.pulse{fill:none;stroke:var(--orange);stroke-width:2;opacity:.5}
+.case{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:3px solid var(--ink);margin-top:30px}
+.case div{padding:22px;border-right:1px solid #cfd5db}
+.case div:last-child{border-right:0}
+.case b{font-family:"Barlow Condensed";font-weight:800;font-size:3rem;line-height:.9;color:var(--blue);display:block}
+.case span{font-size:.88rem;color:#3a424a}
+.tag{display:inline-block;background:#fff3ea;color:#a8430a;border:1px dashed #f0a878;font-size:.72rem;padding:3px 9px;text-transform:none;letter-spacing:0;font-family:Inter;font-weight:500}
+
+.crew{background:var(--steel)}
+.crew .g{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:18px;align-items:stretch}
+.shot{border:2px dashed #6d7782;min-height:210px;display:grid;place-items:center;text-align:center;font-size:.82rem;color:var(--fog);padding:14px}
+.crew h3{margin-bottom:14px}
+.crew p{color:var(--fog)}
+
+.contact{background:var(--orange);color:#121212}
+.contact .g{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:start}
+.contact p{font-size:1.1rem}
+form{background:#121212;color:#fff;padding:30px;display:grid;gap:12px}
+label{font-family:"Barlow Semi Condensed";font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;display:grid;gap:6px;color:var(--fog)}
+input,textarea{font:inherit;padding:13px;background:#1f2327;border:1px solid #4a525a;color:#fff;border-radius:0;font-family:Inter}
+input:focus,textarea:focus{outline:2px solid var(--orange)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+footer{background:#000;color:#8d98a3;padding:36px 0;font-size:.84rem}
+footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr 1.3fr;font-family:"Barlow Semi Condensed";font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.stick a{padding:17px 12px;text-align:center;text-decoration:none;font-size:1.02rem}
+.stick .c{background:#fff;color:#121212}.stick .w{background:#1f9d55;color:#fff}.stick .q{background:var(--orange);color:#121212}
+
+/* motion: fast, physical */
+.sl{opacity:0;transform:translateY(34px)}
+.sl.in{opacity:1;transform:none;transition:opacity .28s ease-out,transform .34s cubic-bezier(.3,1.5,.5,1)}
+.hero h1 span{opacity:0;transform:translateX(-40px);animation:slide .4s cubic-bezier(.2,.9,.3,1.1) forwards}
+.hero h1 span:nth-child(2){animation-delay:.1s}.hero h1 span:nth-child(3){animation-delay:.2s}
+@keyframes slide{to{opacity:1;transform:none}}
+.tiles .tile.sl:nth-child(2).in{transition-delay:.06s}.tiles .tile.sl:nth-child(3).in{transition-delay:.12s}.tiles .tile.sl:nth-child(4).in{transition-delay:.18s}
+@media (prefers-reduced-motion:reduce){.sl,.hero h1 span{opacity:1;transform:none;animation:none;transition:none}.btn,.tile{transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:980px){
+ nav{display:none}
+ .tel{font-size:1.5rem}
+ header.site .btn{display:none}
+ .tiles .wrap{grid-template-columns:1fr 1fr}.tile{min-height:180px;border-bottom:1px solid #33383e}
+ .tile:nth-child(2){border-right:0}
+ .nums .wrap{grid-template-columns:1fr 1fr}.nums div:nth-child(2){border-right:0}.nums div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.25)}
+ .brands .head,.svc .g,.grant .g,.where .g,.contact .g{grid-template-columns:1fr}
+ .wall{grid-template-columns:repeat(3,1fr)}
+ .pic img{height:300px}
+ .grant .l{clip-path:none;padding:60px 28px}.grant .r{padding:40px 28px 60px}
+ .fact b{min-width:0;font-size:2.8rem}.fact{grid-template-columns:1fr;gap:4px}
+ .crew .g{grid-template-columns:1fr 1fr}.crew .g>div:first-child{grid-column:1/-1}
+ .case{grid-template-columns:1fr}.case div{border-right:0;border-bottom:1px solid #cfd5db}
+ section{padding:64px 0}
+ .hero{padding:56px 0 150px}
+ .f2{grid-template-columns:1fr}
+ .stick a{font-size:.86rem;padding:15px 6px}
+}
+</style>
+</head>
+<body>
+<div class="review"><span><b>Draft mockup</b> · Version 3 of 3: The Workshop</span><a href="../v1/">1 Adviser</a><a href="../v2/">2 Engineer</a><a class="on" href="../v3/">3 Workshop</a><span>Items marked * are examples awaiting real VACS figures</span></div>
+
+<div class="dead"><div class="wrap"><span>EEG grant for manufacturers ends 31 Mar 2028</span><b id="days">– days left</b><a href="#grant">Check if you qualify</a></div></div>
+
+<header class="site"><div class="wrap">
+  <a class="plate" href="#top"><img src="../assets/vacs-logo.svg" alt="VACS Compressors"></a>
+  <nav><a href="#services">Services</a><a href="#brands">Brands</a><a href="#grant">Jaguar + grant</a><a href="#where">Proof</a><a href="#crew">Crew</a></nav>
+  <a class="tel" href="tel:+6567423995"><small>Hotline</small>6742 3995</a>
+  <a class="btn" href="#contact">WhatsApp us</a>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <span class="ph">Placeholder photo</span>
+  <div class="wrap">
+    <span class="kick">VACS Compressors · Ubi, Singapore · Since 1993</span>
+    <h1><span>Compressor trouble?</span><span class="o">Any brand.</span><span>We'll sort it.</span></h1>
+    <p>Breakdowns, servicing, sizing and new machines. Send a photo of the nameplate and a technician who knows your brand will call you back.</p>
+    <div class="cta"><a class="btn" href="#contact">WhatsApp a nameplate photo →</a><a class="btn out" href="tel:+6567423995">Call 6742 3995</a></div>
+    <div class="chips"><span>Since 1993</span><span>About 24 brands</span><span>bizSAFE Level 3</span><span>Sole Jaguar distributor</span></div>
+  </div>
+</section>
+
+<div class="tiles"><div class="wrap">
+  <a class="tile sl" href="#contact"><small>01 · Urgent</small><h3>My compressor is down</h3><p>Fault code on the screen or it won't start. We diagnose and repair.</p><span class="go">Get help →</span></a>
+  <a class="tile sl" href="#services"><small>02 · Planned</small><h3>I need regular servicing</h3><p>One contract for every brand you run, with a written report each visit.</p><span class="go">See plans →</span></a>
+  <a class="tile sl" href="#grant"><small>03 · Buying</small><h3>I'm buying a compressor</h3><p>We size it first. Manufacturers can get up to 70% funded.</p><span class="go">Size + grant →</span></a>
+  <a class="tile sl" href="#contact"><small>04 · Parts</small><h3>I need parts</h3><p>Filters, oil and separators matched to your original part number.</p><span class="go">Ask for a part →</span></a>
+</div></div>
+
+<section class="nums" style="margin-top:96px"><div class="wrap">
+  <div class="sl"><b>1993</b><span>On the tools since</span></div>
+  <div class="sl"><b>24</b><span>Brands serviced, approx.</span></div>
+  <div class="sl"><b>10</b><span>EEG-listed Jaguar models</span></div>
+  <div class="sl"><b>70%</b><span>Top grant rate for SME manufacturers</span></div>
+</div></section>
+
+<section class="brands" id="brands"><div class="wrap">
+  <div class="head"><div><span class="kick">Whatever is in your plant room</span><h2>We know your machine.</h2></div><p>Our founder trained service engineers across Asia for Ingersoll Rand before starting VACS. The crew services all of these, and we'll say so plainly if a job is better done by someone else.</p></div>
+  <div class="wall sl">
+    <span>Atlas Copco</span><span>Ingersoll Rand</span><span>Kaeser</span><span>Hitachi</span><span>Kobelco</span><span>ELGi</span>
+    <span>BOGE</span><span>CompAir</span><span>Gardner Denver</span><span>Hydrovane</span><span>Mitsui Seiki</span><span>Quincy</span>
+    <span>Airman</span><span>ABAC</span><span>Alup</span><span>Ceccato</span><span>Demag</span><span>Mattei</span>
+    <span>Iwata</span><span>Air Krone</span><span>Ecoair</span><span>Chinook</span><span>Power System</span><span>Tam-Gardner</span>
+  </div>
+  <p class="small">Brand names show what we service. VACS is an independent company and is not affiliated with these manufacturers.</p>
+</div></section>
+
+<section class="svc" id="services"><div class="wrap g">
+  <div class="pic sl"><img src="../assets/hands-gloves.jpg" alt="Gloved hands working on a machine"></div>
+  <div>
+    <span class="kick">What we do</span><h2 style="margin-bottom:30px">Fix it. Keep it running. Size the next one.</h2>
+    <details open><summary><i>01</i>Breakdown repair</summary><p>We read the controller codes, find the fault and repair it. Send a photo of the screen and we'll tell you what it means before we arrive.</p></details>
+    <details><summary><i>02</i>Maintenance contracts</summary><p>Planned visits by running hours for any brand. Oil, filters and separators changed on time, with a written report after every visit.</p></details>
+    <details><summary><i>03</i>Sizing and health checks</summary><p>We measure the air you really use. Many systems are oversized by 20 to 50%. If yours is fine, we'll tell you to keep it.</p></details>
+    <details><summary><i>04</i>Installation and piping</summary><p>New systems with pipework and exhaust ducting. Old system removed if you want it gone.</p></details>
+    <details><summary><i>05</i>Air receiver inspection</summary><p>We arrange the MOM examination for your air receiver and remind you before the next one is due.</p></details>
+    <details><summary><i>06</i>Parts and rental</summary><p>Equivalent-spec consumables for out-of-warranty machines, and rental units by the week or month.</p></details>
+  </div>
+</div></section>
+
+<section class="grant" id="grant"><div class="g">
+  <div class="l sl">
+    <span class="kick" style="color:#fff">Jaguar PM-VSD compressors</span>
+    <h2>Size it first.<br>Then fund it.</h2>
+    <p>VACS is the sole Singapore distributor for Jaguar energy-saving screw compressors. We size the machine to your real demand, help with the grant paperwork, hold the parts in Ubi and service it ourselves.</p>
+    <a class="btn w" href="#contact">Check if you qualify →</a>
+    <p class="origin" style="color:#cfe3f7">Jaguar was founded in 1991 as a Taiwan-invested compressor maker in Xiamen and is now a listed permanent-magnet specialist. The government decides every grant; we help you apply.</p>
+  </div>
+  <div class="r">
+    <div class="fact sl"><b>70%</b><span>Up to 70% of the cost for SME manufacturers (SSIC 10 to 32), capped at S$30,000.</span></div>
+    <div class="fact sl"><b>10–100 HP</b><span>Ten Jaguar models are on the Energy Efficiency Grant pre-approved list.</span></div>
+    <div class="fact sl"><b>0.01 MPa</b><span>Pressure held steady within this band, so tools and machines get even air.</span></div>
+    <div class="fact sl"><b id="days2">–</b><span>Days left before the grant closes on 31 March 2028.</span></div>
+  </div>
+</div></section>
+
+<section class="where" id="where"><div class="wrap">
+  <div class="g">
+    <div>
+      <span class="kick">Proof</span><h2>All over the island.</h2>
+      <p style="font-size:1.1rem;color:#3a424a;margin-top:20px">From Tuas to Changi. Sites are shown by area only, because many of our customers prefer not to be named.</p>
+      <span class="tag">Example map* · real site list to come from VACS</span>
+    </div>
+    <div class="map sl">
+      <svg viewBox="0 0 600 330" role="img" aria-label="Simplified map of Singapore showing areas served">
+        <path d="M40 190 L95 150 L150 120 L220 96 L300 82 L372 90 L430 78 L500 104 L556 150 L560 190 L520 222 L450 238 L380 262 L300 268 L230 250 L160 258 L100 236 Z" fill="#005CAF" opacity=".85"/>
+        <g><circle class="dot" cx="90" cy="198" r="7"/><text x="62" y="228">Tuas</text></g>
+        <g><circle class="dot" cx="168" cy="186" r="7"/><text x="140" y="172">Jurong</text></g>
+        <g><circle class="dot" cx="270" cy="112" r="7"/><text x="232" y="100">Woodlands</text></g>
+        <g><circle class="dot" cx="332" cy="140" r="7"/><text x="346" y="136">Senoko</text></g>
+        <g><circle class="dot" cx="404" cy="196" r="9"/><circle class="pulse" cx="404" cy="196" r="16"/><text x="372" y="230">Ubi · workshop</text></g>
+        <g><circle class="dot" cx="468" cy="170" r="7"/><text x="446" y="156">Tampines</text></g>
+        <g><circle class="dot" cx="526" cy="170" r="7"/><text x="506" y="200">Changi</text></g>
+        <g><circle class="dot" cx="300" cy="226" r="7"/><text x="250" y="254">Bukit Merah</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="case sl">
+    <div><b>8%</b><span>Efficiency of one oversized system we were called to inspect. Sizing matters.</span></div>
+    <div><b>-34%*</b><span>Electricity used after right-sizing a food factory's compressor. <span class="tag">Example*</span></span></div>
+    <div><b>0*</b><span>Unplanned stoppages in 14 months after moving three brands onto one contract. <span class="tag">Example*</span></span></div>
+  </div>
+</div></section>
+
+<section class="crew" id="crew"><div class="wrap g">
+  <div><span class="kick">The crew</span><h3 style="font-size:2.6rem">Trained by Vincent.</h3><p style="margin-top:16px">Vincent Chua started VACS in 1993 after years as an Ingersoll Rand service trainer for Asia (dates to confirm). Every technician on the crew learns from him, on real machines.</p></div>
+  <div class="shot">Photo to be taken:<br>Vincent at a compressor</div>
+  <div class="shot">Photo to be taken:<br>named technician on site</div>
+  <div class="shot">Photo to be taken:<br>service van and workshop</div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap g">
+  <div>
+    <h2>Send the nameplate.<br>We'll call you back.</h2>
+    <p style="margin-top:22px">A photo of the nameplate tells us the brand, model and size. Add the fault screen if it's showing one.</p>
+    <div class="cta"><a class="btn b" href="tel:+6567423995">Call 6742 3995</a><a class="btn w" href="#contact">WhatsApp (number to confirm)</a></div>
+    <p style="margin-top:22px;font-size:.95rem">Blk 3028A Ubi Road 3, #01-88, Singapore 408657<br>English and Mandarin spoken.</p>
+  </div>
+  <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Thank you. This form is a mockup.'">
+    <div class="f2"><label>Name<input required></label><label>Company<input></label></div>
+    <div class="f2"><label>Phone or WhatsApp<input type="tel" required></label><label>Brand and size<input placeholder="e.g. Hitachi 50 HP"></label></div>
+    <label>What's wrong or what do you need?<textarea rows="3"></textarea></label>
+    <button class="btn" type="submit">Send to VACS →</button>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span class="plate"><img src="../assets/vacs-logo.svg" alt="VACS Compressors"></span>
+  <span>Draft mockup for review. Photos are placeholders from Wikimedia Commons (credits in /mockups/assets/CREDITS.md). Items marked * are examples to be replaced with real VACS data. Grant terms as published by the Singapore government, checked November 2026. Vincent Air Compressor Services Pte Ltd.</span>
+</div></footer>
+
+<div class="stick"><a class="c" href="tel:+6567423995">Call 6742 3995</a><a class="w" href="#contact">WhatsApp</a><a class="q" href="#contact">Free health check</a></div>
+
+<script>
+const left=Math.max(0,Math.ceil((new Date('2028-03-31T23:59:59+08:00')-new Date())/864e5));
+document.getElementById('days').textContent=left.toLocaleString()+' days left';
+document.getElementById('days2').textContent=left.toLocaleString();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.sl').forEach(el=>io.observe(el));
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false})}));
+</script>
+</body>
+</html>

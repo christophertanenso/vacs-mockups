@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VACS Compressors | Mockup 2: The Engineer</title>
+<link rel="icon" href="../assets/vacs-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#005CAF;--blue-d:#003e78;--ink:#121212;--muted:#56626e;--orange:#F26B1D;--bg:#EEF3F8;--panel:#fff;--rule:#b9c7d6;--grid:rgba(0,92,175,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);font-size:15.5px;line-height:1.55;
+ background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/32px 100%;background-color:var(--bg)}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Arial,sans-serif;font-weight:700;line-height:1.05;margin:0 0 .45em;color:var(--ink)}
+h1{font-size:clamp(2.2rem,4.6vw,3.6rem);letter-spacing:-.015em}
+h2{font-size:clamp(1.6rem,2.8vw,2.2rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 .9em}
+a{color:var(--blue)}
+img{display:block;max-width:100%}
+.mono{font-family:"IBM Plex Mono",Consolas,monospace;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-d)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.review{background:#121212;color:#fff;font-size:.8rem;padding:8px 16px;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.review b{color:#ffd9c2}
+.review a{color:#fff;text-decoration:none;border:1px solid #555;padding:2px 11px}
+.review a.on{background:#fff;color:#121212;border-color:#fff}
+
+.util{border-bottom:1px solid var(--rule);background:#fff}
+.util .wrap{display:flex;gap:26px;justify-content:space-between;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
+.util a{color:var(--blue-d);text-decoration:none}
+header.site{position:sticky;top:0;z-index:30;background:#fff;border-bottom:2px solid var(--ink)}
+header.site .wrap{display:flex;align-items:center;gap:22px;padding-top:10px;padding-bottom:10px}
+header.site img{height:42px}
+nav{display:flex;margin-left:auto}
+nav a{font-size:.9rem;font-weight:500;text-decoration:none;color:var(--ink);padding:8px 14px;border-left:1px solid var(--rule)}
+nav a:last-child{border-right:1px solid var(--rule)}
+nav a:hover,nav a.calc{background:var(--bg)}
+nav a.calc{color:var(--blue-d);font-weight:600}
+.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:600;text-decoration:none;padding:12px 20px;border:2px solid var(--orange);border-radius:0;font-size:.95rem;transition:background .18s,color .18s;cursor:pointer;font-family:inherit}
+.btn:hover{background:#121212;border-color:#121212}
+.btn.line{background:#fff;color:var(--ink);border-color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+
+.layout{display:grid;grid-template-columns:150px 1fr;gap:0}
+main,.hero .g>div,.two>*,.cred>*{min-width:0}
+.scroll table{min-width:540px}
+.sec-h{flex-wrap:wrap}
+.index{position:sticky;top:78px;align-self:start;padding:34px 0 0}
+.index a{display:block;padding:7px 0 7px 12px;border-left:2px solid var(--rule);text-decoration:none;color:var(--muted)}
+.index a.on{border-color:var(--orange);color:var(--ink);font-weight:500}
+section{padding:54px 0;border-bottom:1px solid var(--rule)}
+.sec-h{display:flex;align-items:baseline;gap:16px;margin-bottom:22px;border-bottom:1px solid var(--ink);padding-bottom:10px}
+.sec-h .mono{flex:none}
+.sec-h h2{margin:0}
+
+.hero{padding:44px 0 50px}
+.hero .g{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:2px solid var(--ink);background:#fff}
+.hero .l{padding:38px}
+.hero .r{border-left:2px solid var(--ink);background:#f8fafc;padding:26px}
+.hl{background:linear-gradient(transparent 62%,#ffd3b6 62%)}
+.hero p.lede{font-size:1.06rem;color:#2c3640;max-width:52ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 22px}
+.certs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule)}
+.certs div{padding:10px 12px;border-right:1px solid var(--rule);font-size:.8rem}
+.certs div:last-child{border-right:0}
+.certs b{display:block;font-family:"Barlow Semi Condensed";font-size:1rem}
+
+/* calculator */
+.calc h3{display:flex;justify-content:space-between;align-items:baseline}
+.row{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--rule);font-size:.9rem}
+.row input[type=range]{width:100%;accent-color:var(--blue)}
+.row select,.row input[type=number]{font:inherit;padding:6px 8px;border:1px solid var(--ink);width:100%;background:#fff;border-radius:0}
+.row .v{font-family:"IBM Plex Mono";text-align:right;font-size:.86rem}
+.row label{display:block}
+.row small{color:var(--muted);display:block;font-size:.74rem}
+.chk{display:flex;gap:8px;align-items:center;font-size:.86rem;padding:10px 0}
+.out{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);margin-top:8px;background:#fff}
+.out div{padding:12px 14px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.out div:nth-child(2n){border-right:0}
+.out div:nth-last-child(-n+2){border-bottom:0}
+.out b{display:block;font-family:"Barlow Semi Condensed";font-size:1.75rem;line-height:1;font-variant-numeric:tabular-nums}
+.out .hi{background:var(--blue);color:#fff}
+.out .hi .mono{color:#cfe3f7}
+.fine{font-size:.72rem;color:var(--muted);margin-top:10px}
+
+.band{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);background:#fff}
+.band div{padding:22px;border-right:1px solid var(--rule)}
+.band div:last-child{border-right:0}
+.band b{display:block;font-family:"Barlow Semi Condensed";font-size:3.2rem;line-height:1;color:var(--blue-d);font-variant-numeric:tabular-nums}
+.band span{font-size:.86rem;color:var(--muted)}
+.band b span{font-size:inherit;color:inherit}
+
+table{width:100%;border-collapse:collapse;background:#fff;font-size:.9rem}
+th,td{padding:11px 13px;border:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--ink);color:#fff;font-family:"IBM Plex Mono";font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;border-color:var(--ink)}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:#eaf2fb}
+td.n{font-family:"IBM Plex Mono";white-space:nowrap}
+.scroll{overflow-x:auto;border:2px solid var(--ink)}
+.scroll table th:first-child,.scroll table td:first-child{border-left:0}
+.yes{color:#0a7a3c;font-weight:600}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start}
+.chart{background:#fff;border:2px solid var(--ink);padding:20px}
+.barrow{display:grid;grid-template-columns:120px 1fr 54px;gap:10px;align-items:center;font-size:.84rem;margin:10px 0}
+.track{background:var(--bg);height:22px;border:1px solid var(--rule)}
+.fill{height:100%;background:var(--blue);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.fill.o{background:var(--orange)}
+.in .fill{width:var(--w)}
+
+.fig{border:2px solid var(--ink);background:#fff;position:relative}
+.fig img{width:100%;height:260px;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.fig figcaption{padding:8px 12px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:10px}
+figure{margin:0}
+.tag{display:inline-block;border:1px dashed var(--orange);color:#a8430a;background:#fff6ef;font-size:.72rem;padding:2px 8px;font-family:"IBM Plex Mono"}
+
+.guar{background:var(--orange);color:#fff;border:2px solid var(--ink);padding:26px 30px;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;margin-top:26px}
+.guar .big{font-family:"Barlow Semi Condensed";font-weight:700;font-size:3rem;line-height:.9}
+.guar h3{color:#fff;font-size:1.5rem;margin:0 0 4px}
+.guar p{margin:0}
+.guar .btn{background:#fff;color:var(--ink);border-color:#fff}
+
+.cred{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.box{background:#fff;border:2px solid var(--ink);padding:24px}
+.kv{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--rule);padding:9px 0;font-size:.9rem}
+.kv:first-of-type{border-top:0}
+form{display:grid;gap:12px}
+form label{font-size:.72rem;display:grid;gap:5px}
+form input,form textarea,form select{font:inherit;font-size:.95rem;padding:10px;border:1px solid var(--ink);border-radius:0;font-family:Inter}
+form input:focus,form textarea:focus{outline:2px solid var(--orange)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+footer{background:var(--ink);color:#b9c4cf;padding:34px 0;font-size:.84rem}
+footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
+footer .plate{background:#fff;padding:8px 12px}
+footer .plate img{height:40px}
+footer a{color:#fff}
+
+@media (prefers-reduced-motion:reduce){.fill{transition:none}html{scroll-behavior:auto}}
+@media (max-width:1000px){
+ .layout{grid-template-columns:1fr}.index{display:none}
+ nav{display:none}header.site .btn{margin-left:auto}
+ .hero .g,.two,.cred{grid-template-columns:1fr}
+ .hero .r{border-left:0;border-top:2px solid var(--ink)}
+ .band{grid-template-columns:1fr 1fr}.band div:nth-child(2){border-right:0}.band div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+ .guar{grid-template-columns:1fr}
+ .certs{grid-template-columns:1fr}.certs div{border-right:0;border-bottom:1px solid var(--rule)}
+ footer .wrap{grid-template-columns:1fr}
+ .hero .l{padding:26px}
+ .f2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="review"><span><b>Draft mockup</b> · Version 2 of 3: The Engineer</span><a href="../v1/">1 Adviser</a><a class="on" href="../v2/">2 Engineer</a><a href="../v3/">3 Workshop</a><span>Items marked * are examples awaiting real VACS figures</span></div>
+
+<div class="util"><div class="wrap mono"><span>Ubi Road 3, Singapore 408657</span><span>Hotline <a href="tel:+6567423995">6742 3995</a> / <a href="mailto:vinair@singnet.com.sg">vinair@singnet.com.sg</a></span></div></div>
+<header class="site"><div class="wrap">
+  <a href="#s1"><img src="../assets/vacs-logo.svg" alt="VACS Compressors"></a>
+  <nav><a class="calc" href="#calc">Savings calculator</a><a href="#s3">Service plans</a><a href="#s4">Jaguar range</a><a href="#s5">Cases</a><a href="#s6">About</a></nav>
+  <a class="btn" href="#s6">Check my compressor size</a>
+</div></header>
+
+<div class="wrap layout">
+<aside class="index mono" aria-label="On this page">
+  <a href="#s1" class="on">01 Sizing</a><a href="#s2">02 The cost</a><a href="#s3">03 Service</a><a href="#s4">04 Jaguar</a><a href="#s5">05 Cases</a><a href="#s6">06 Contact</a>
+</aside>
+<main>
+
+<section class="hero" id="s1">
+  <div class="g">
+    <div class="l">
+      <p class="mono">01 / Sizing · VACS Compressors · Since 1993</p>
+      <h1>Is your compressor <span class="hl">too big for the job?</span></h1>
+      <p class="lede">One system we inspected was running at 8% efficiency. Oversized compressors switch on and off constantly, make more condensate and waste power. We measure your real air demand before anyone talks about buying.</p>
+      <div class="cta"><a class="btn" href="#s6">Check my compressor size</a><a class="btn line" href="#calc">Run the numbers</a></div>
+      <div class="certs">
+        <div><span class="mono">Listed</span><b>EEG pre-approved models</b></div>
+        <div><span class="mono">Safety</span><b>bizSAFE Level 3</b></div>
+        <div><span class="mono">Jaguar</span><b>Sole Singapore distributor</b></div>
+      </div>
+      <p class="mono" style="margin:18px 0 0;color:var(--muted)">Any brand. The right size. Since 1993.</p>
+    </div>
+    <div class="r calc" id="calc">
+      <h3><span>Savings and grant estimate</span><span class="mono">Live</span></h3>
+      <div class="row"><label>Compressor size<small>Motor rating on the nameplate</small></label><select id="hp"><option>10</option><option>15</option><option>20</option><option selected>30</option><option>50</option><option>75</option><option>100</option></select></div>
+      <div class="row"><label>Hours run per day <input type="range" id="hrs" min="4" max="24" value="10"></label><span class="v" id="hrsV"></span></div>
+      <div class="row"><label>Days run per year <input type="range" id="days" min="150" max="365" value="300"></label><span class="v" id="daysV"></span></div>
+      <div class="row"><label>Average load <input type="range" id="load" min="20" max="100" value="60"><small>How hard it works on average</small></label><span class="v" id="loadV"></span></div>
+      <div class="row"><label>Expected energy saving <input type="range" id="sav" min="10" max="50" value="30"><small>Maker's tests show up to 50%. Yours depends on load.</small></label><span class="v" id="savV"></span></div>
+      <div class="row"><label>Electricity price<small>S$ per kWh, example rate</small></label><input type="number" id="tar" value="0.29" step="0.01" min="0.1" max="1"></div>
+      <div class="row"><label>Quoted price of new unit<small>S$, installed. Enter your quote.</small></label><input type="number" id="price" value="30000" step="1000" min="0"></div>
+      <label class="chk"><input type="checkbox" id="sme" checked> We are an SME manufacturer (SSIC 10 to 32)</label>
+      <div class="out">
+        <div><span class="mono">Energy cost now</span><b id="oNow">–</b><span>per year</span></div>
+        <div><span class="mono">Estimated saving</span><b id="oSave">–</b><span>per year</span></div>
+        <div><span class="mono">Possible grant</span><b id="oGrant">–</b><span id="oGrantN">up to 70%, cap S$30,000</span></div>
+        <div class="hi"><span class="mono">Payback</span><b id="oPay">–</b><span>after grant</span></div>
+      </div>
+      <p class="fine">Estimate only. Uses motor kW × load × hours × price. The grant is decided by the government and ends on 31 March 2028. We confirm real figures by measuring your system.</p>
+    </div>
+  </div>
+</section>
+
+<section id="nums" style="padding:0;border:0">
+  <div class="band" id="band">
+    <div><b class="count" data-to="1993" data-plain="1">1993</b><span>Servicing compressors in Singapore since</span></div>
+    <div><b class="count" data-to="24">24</b><span>Brands we service, approximately</span></div>
+    <div><b class="count" data-to="10">10</b><span>Jaguar models on the EEG pre-approved list</span></div>
+    <div><b><span class="count" data-to="70">70</span>%</b><span>Maximum grant for SME manufacturers</span></div>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="sec-h"><span class="mono">02 / The cost</span><h2>What an oversized or neglected system costs you</h2></div>
+  <div class="two">
+    <div class="scroll"><table>
+      <thead><tr><th>What you notice</th><th>What is happening</th><th>What it costs</th></tr></thead>
+      <tbody>
+        <tr><td>Compressor starts and stops all day</td><td>Too large for the air you use (short cycling)</td><td>Wasted power, faster wear on motor and valves</td></tr>
+        <tr><td>Water in the air lines</td><td>Machine cools down between runs, so more condensate forms</td><td>Rust, spoiled product, blocked tools</td></tr>
+        <tr><td>Pressure drops at the far end</td><td>Leaks or clogged line filters</td><td>20 to 30% of output can be lost to leaks<sup>1</sup></td></tr>
+        <tr><td>Stops and shows a code</td><td>Controller has detected a fault nobody on site can read</td><td>Hours of lost production per stoppage</td></tr>
+        <tr><td>Failed while under warranty</td><td>Never serviced; warranty does not replace oil and filters</td><td>Repair bill is not covered</td></tr>
+      </tbody>
+    </table></div>
+    <div class="chart" id="chart">
+      <p class="mono">Where the money goes over a compressor's life<sup>2</sup></p>
+      <div class="barrow"><span>Electricity</span><div class="track"><div class="fill o" style="--w:75%"></div></div><span class="n num">~75%</span></div>
+      <div class="barrow"><span>Purchase</span><div class="track"><div class="fill" style="--w:15%"></div></div><span class="n num">~15%</span></div>
+      <div class="barrow"><span>Maintenance</span><div class="track"><div class="fill" style="--w:10%"></div></div><span class="n num">~10%</span></div>
+      <p class="fine">The purchase price is the small part. Size and efficiency decide the rest.</p>
+    </div>
+  </div>
+  <p class="fine"><sup>1</sup> US Department of Energy compressed air guidance. <sup>2</sup> Typical industry split; energy is commonly put at 70 to 80% of lifetime cost. Figures are general, not VACS measurements.</p>
+</section>
+
+<section id="s3">
+  <div class="sec-h"><span class="mono">03 / Service</span><h2>Service plans for any brand</h2></div>
+  <div class="scroll"><table>
+    <thead><tr><th>What is included</th><th>Inspection</th><th>Maintenance</th><th>Full cover</th></tr></thead>
+    <tbody>
+      <tr><td>Scheduled visits by running hours</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Written report after every visit</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Air receiver (MOM) due-date reminder</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Oil, filters and separator</td><td>Quoted</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+      <tr><td>Breakdown call-out labour</td><td>Quoted</td><td>Discounted</td><td class="yes">Included</td></tr>
+      <tr><td>Priority response</td><td>No</td><td>No</td><td class="yes">Yes</td></tr>
+      <tr><td>Brands covered</td><td colspan="3">Atlas Copco, Ingersoll Rand, Kaeser, Hitachi, Kobelco, ELGi, BOGE, CompAir, Gardner Denver, Hydrovane, Mitsui Seiki, Quincy and about 12 more</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fine"><span class="tag">Draft*</span> Plan names and contents are a proposal for VACS to confirm.</p>
+</section>
+
+<section id="s4">
+  <div class="sec-h"><span class="mono">04 / Jaguar</span><h2>Jaguar PM-VSD screw compressors, EEG pre-approved</h2></div>
+  <div class="two">
+    <div class="scroll"><table>
+      <thead><tr><th>Model</th><th>Size</th><th>Type</th><th>EEG list</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td class="n">LS-10P</td><td class="n">10 HP</td><td>Compact, with dryer and tank*</td><td class="yes">Listed</td><td>From S$ –*</td></tr>
+        <tr><td class="n">LS-15P</td><td class="n">15 HP</td><td>Compact, with dryer and tank*</td><td class="yes">Listed</td><td>From S$ –*</td></tr>
+        <tr><td class="n">LS-20P</td><td class="n">20 HP</td><td>Compact, with dryer and tank*</td><td class="yes">Listed</td><td>From S$ –*</td></tr>
+        <tr><td class="n">LS-30P</td><td class="n">30 HP</td><td>Compact, with dryer and tank*</td><td class="yes">Listed</td><td>From S$ –*</td></tr>
+        <tr><td class="n">ZLS15Hi+</td><td class="n">15 HP</td><td>Low-speed PM-VSD</td><td class="yes">Listed</td><td>From S$ –*</td></tr>
+        <tr><td class="n">ZLS20Hi+</td><td class="n">20 HP</td><td>Low-speed PM-VSD</td><td class="yes">Listed</td><td>From S$ –*</td></tr>
+        <tr><td class="n">ZLS30Hi+</td><td class="n">30 HP</td><td>Low-speed PM-VSD</td><td class="yes">Listed</td><td>From S$ –*</td></tr>
+        <tr><td class="n">ZLS50Hi+</td><td class="n">50 HP</td><td>Low-speed PM-VSD</td><td class="yes">Listed</td><td>From S$ –*</td></tr>
+        <tr><td class="n">ZLS75Hi+</td><td class="n">75 HP</td><td>Low-speed PM-VSD</td><td class="yes">Listed</td><td>From S$ –*</td></tr>
+        <tr><td class="n">ZLS100Hi+</td><td class="n">100 HP</td><td>Low-speed PM-VSD</td><td class="yes">Listed</td><td>From S$ –*</td></tr>
+      </tbody>
+    </table></div>
+    <div>
+      <figure class="fig"><img src="../assets/airend-cutaway.jpg" alt="Cutaway of a screw compressor air end"><figcaption class="mono"><span>Fig. 1 Screw air end, cutaway</span><span>Placeholder</span></figcaption></figure>
+      <div class="box" style="margin-top:16px">
+        <div class="kv"><span class="mono">Pressure</span><span>Held within 0.01 MPa</span></div>
+        <div class="kv"><span class="mono">Motor</span><span>Permanent magnet, variable speed (slows down when you need less air)</span></div>
+        <div class="kv"><span class="mono">Saving</span><span>Up to 50% in the maker's tests</span></div>
+        <div class="kv"><span class="mono">Made by</span><span>Founded 1991 as a Taiwan-invested maker in Xiamen; now a listed company</span></div>
+        <div class="kv"><span class="mono">Support</span><span>VACS is the sole Singapore distributor and services every unit</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="fine"><span class="tag">To confirm*</span> Model list from the government EEG page, 1 Oct 2026. Sizes, types and prices to be confirmed against the Jaguar catalogue.</p>
+</section>
+
+<section id="s5">
+  <div class="sec-h"><span class="mono">05 / Cases</span><h2>Measured before and after</h2></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Site</th><th>Problem found</th><th>What we did</th><th>Before</th><th>After</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Food manufacturer*</td><td>50 HP unit loaded 28% of the time</td><td>Replaced with 30 HP Jaguar after 7 days of logging</td><td class="n">11,900 kWh/mo</td><td class="n">7,900 kWh/mo</td><td class="n">-34%, payback 19 mo</td></tr>
+      <tr><td>Precision engineering*</td><td>Three brands, three contracts, no reports</td><td>One VACS contract, written report each visit</td><td class="n">4 stoppages/yr</td><td class="n">0 in 14 mo</td><td class="n">One invoice, one contact</td></tr>
+      <tr><td>Plastics moulder*</td><td>Out-of-warranty fleet on genuine kits</td><td>Equivalent-spec filters and oil, same intervals</td><td class="n">S$9,400/yr</td><td class="n">S$5,100/yr</td><td class="n">-46% on consumables</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fine"><span class="tag">Example*</span> These rows show the format only. Real cases and measurements to come from VACS.</p>
+  <div class="guar">
+    <div class="big">IN<br>WRITING</div>
+    <div><h3>If you don't need a new compressor, we'll say so.</h3><p>Every sizing visit ends with a written recommendation, including "keep what you have".</p></div>
+    <a class="btn" href="#s6">Book a sizing visit</a>
+  </div>
+</section>
+
+<section id="s6" style="border-bottom:0">
+  <div class="sec-h"><span class="mono">06 / Contact</span><h2>Send us the nameplate. We'll do the rest.</h2></div>
+  <div class="cred">
+    <div class="box">
+      <p class="mono">Credentials</p>
+      <div class="kv"><span class="mono">Founder</span><span>Vincent Chua, former Ingersoll Rand service trainer for Asia (dates to confirm)</span></div>
+      <div class="kv"><span class="mono">Since</span><span>1993</span></div>
+      <div class="kv"><span class="mono">Brands</span><span>About 24, including Atlas Copco, Ingersoll Rand, Kaeser, Hitachi</span></div>
+      <div class="kv"><span class="mono">Safety</span><span>bizSAFE Level 3</span></div>
+      <div class="kv"><span class="mono">Workshop</span><span>Blk 3028A Ubi Road 3, #01-88, Singapore 408657</span></div>
+      <div class="kv"><span class="mono">Hotline</span><span><a href="tel:+6567423995">6742 3995</a></span></div>
+    </div>
+    <form class="box" onsubmit="event.preventDefault();this.querySelector('button').textContent='Thank you. This form is a mockup.'">
+      <div class="f2"><label class="mono">Name<input required></label><label class="mono">Company<input></label></div>
+      <div class="f2"><label class="mono">Phone or WhatsApp<input type="tel" required></label><label class="mono">Brand and size<input placeholder="e.g. Kaeser 30 HP"></label></div>
+      <label class="mono">What do you need?<select><option>Sizing and health check</option><option>Servicing or contract</option><option>Breakdown</option><option>New compressor and EEG grant</option><option>Parts</option></select></label>
+      <label class="mono">Notes<textarea rows="3"></textarea></label>
+      <button class="btn" type="submit">Check my compressor size</button>
+    </form>
+  </div>
+</section>
+</main>
+</div>
+
+<footer><div class="wrap">
+  <span class="plate"><img src="../assets/vacs-logo.svg" alt="VACS Compressors"></span>
+  <span>Draft mockup for review. Photos are placeholders from Wikimedia Commons (credits in /mockups/assets/CREDITS.md). Items marked * are examples to be replaced with real VACS data. Grant terms as published by the Singapore government, checked November 2026.</span>
+  <a href="tel:+6567423995">6742 3995</a>
+</div></footer>
+
+<script>
+const $=id=>document.getElementById(id), fmt=n=>'S$'+Math.round(n).toLocaleString('en-SG');
+function calc(){
+  const hp=+$('hp').value,h=+$('hrs').value,d=+$('days').value,l=+$('load').value/100,s=+$('sav').value/100,t=+$('tar').value||0,p=+$('price').value||0;
+  $('hrsV').textContent=h+' h';$('daysV').textContent=d+' d';$('loadV').textContent=Math.round(l*100)+'%';$('savV').textContent=Math.round(s*100)+'%';
+  const now=hp*0.746*l*h*d*t, save=now*s, grant=$('sme').checked?Math.min(p*0.7,30000):0, net=p-grant;
+  $('oNow').textContent=fmt(now);$('oSave').textContent=fmt(save);$('oGrant').textContent=fmt(grant);
+  $('oGrantN').textContent=$('sme').checked?'up to 70%, cap S$30,000':'grant is for manufacturers only';
+  $('oPay').textContent=save>0?(net/save*12<1?'<1':Math.round(net/save*12))+' mo':'–';
+}
+['hp','hrs','days','load','sav','tar','price','sme'].forEach(i=>$(i).addEventListener('input',calc));calc();
+
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const once=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;once.unobserve(e.target);
+  if(e.target.id==='chart'){e.target.classList.add('in');return}
+  e.target.querySelectorAll('.count').forEach(el=>{const to=+el.dataset.to;if(reduce){el.textContent=to;return}
+    const from=el.dataset.plain?to-30:0,t0=performance.now();
+    (function tick(now){const k=Math.min(1,(now-t0)/900);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)})(t0)});
+}),{threshold:.3});
+once.observe($('band'));once.observe($('chart'));
+
+const links=[...document.querySelectorAll('.index a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
+['s1','s2','s3','s4','s5','s6'].forEach(i=>spy.observe($(i)));
+</script>
+</body>
+</html>
