@@ -19,34 +19,49 @@ Caveat shown beside every result:
 | Grid emission factor | 0.402 kg CO2/kWh | EMA, Singapore Energy Statistics, 2024 figure **[VET yearly]** |
 | Example tariff | S$0.2859/kWh | SP Group low-tension tariff, Q4 2026, before GST. User can overwrite |
 | Standard motor sizes (kW) | 2.2, 4, 5.5, 7.5, 11, 15, 18.5, 22, 30, 37, 45, 55, 75, 90, 110, 132, 160, 200, 250 | IEC preferred ratings |
-| Standard receiver sizes (L) | 100, 150, 200, 270, 300, 500, 750, 1000, 1500, 2000, 3000, 5000 | Common catalogue sizes **[VET]** |
+| Standard receiver sizes (L) | 100, 150, 200, 250, 270, 300, 500, 750, 1000, 1500, 2000, 3000, 5000 | Common catalogue sizes, plus the 250 L VACS uses **[VET]** |
 
 All invalid inputs (negative numbers, percentages outside their range, a target pressure not below the current pressure, malformed dates) throw a `RangeError` with a plain message. Nothing returns `NaN`.
 
 ## 1. Compressor sizing — `sizing(input)`
 
+Revised 27 Nov 2026 after comparing with VACS's own formula sheet (Feb 2019) and Jaguar's Hi+ price list (Mar 2018). The earlier version used 6.5 kW per m³/min, an input-power figure for fixed-speed machines, and suggested motors one to two sizes too large.
+
 Inputs
 - `items[]`: `qty`, `flowLpm` (free air per unit while running, L/min), `usePct` (share of time in use, 0–100).
 - `simultaneityPct` (default 100): share of the summed demand that occurs together.
-- `leakAllowancePct` (default 10) **[VET]**.
-- `growthPct` (default 20) **[VET]**.
+- `bufferPct` (default 20): the single buffer VACS applies in its formula sheet (required flow × 1.2).
 - `pointOfUseBar`: highest pressure needed at any tool, bar gauge.
 - `pressureDropBar` (default 1.0): dryer, filters and pipework **[VET]**.
 
 Method
 1. `baseLpm = Σ qty × flowLpm × usePct/100 × simultaneityPct/100`
-2. `requiredLpm = baseLpm × (1 + leak/100) × (1 + growth/100)`
+2. `requiredLpm = baseLpm × (1 + buffer/100)`
 3. `requiredM3min = requiredLpm / 1000`; `requiredCfm = requiredM3min × 35.3147`
 4. `dischargeBar = pointOfUseBar + pressureDropBar`
-5. Specific power at 7 bar g: typical 6.5, range 5.5 to 7.5 kW per m³/min **[VET]**. Corrected by 7% per bar away from 7 bar: `sp = sp7 × (1 + 0.07 × (dischargeBar − 7))` **[VET]**.
-6. `estimatedKw = requiredM3min × sp`; `kwLow` and `kwHigh` use 5.5 and 7.5.
+5. Motor (nameplate) power per unit of flow at 8 bar g: typical 5.2, range 4.6 to 5.7 kW per m³/min. These come from Jaguar's listed motor size ÷ listed air delivery at 8 bar (Hi+ models: 4.6 to 5.4; Hi models: 4.4 to 5.7). Corrected by 7% per bar away from 8 bar: `sp = sp8 × (1 + 0.07 × (dischargeBar − 8))` **[VET]**.
+6. `estimatedKw = requiredM3min × sp`; `kwLow` and `kwHigh` use 4.6 and 5.7.
 7. `suggestedKw` = smallest standard motor size ≥ `estimatedKw`; `suggestedHp = suggestedKw / 0.7457`.
+8. `jaguar` = the smallest Jaguar Hi+ model VACS sells whose listed delivery at `dischargeBar` meets `requiredM3min`, or `null`.
+
+Jaguar Hi+ table (Jaguar export price list, March 2018; maximum air delivery in m³/min) **[VET against the current catalogue]**
+
+| Model | Motor kW | At 6 bar | At 8 bar |
+|---|---|---|---|
+| ZLS15Hi+ | 11 | 2.80 | 2.40 |
+| ZLS20Hi+ | 15 | 3.49 | 3.00 |
+| ZLS30Hi+ | 22 | 4.70 | 4.20 |
+| ZLS50Hi+ | 37 | 7.80 | 6.80 |
+| ZLS75Hi+ | 55 | 12.70 | 11.00 |
+| ZLS100Hi+ | 75 | 16.80 | 14.49 |
+
+Delivery at a pressure between 6 and 8 bar is interpolated in a straight line. Below 6 bar the 6 bar figure is used. Above 8 bar no model is matched, because the list stops at 8 bar. The source prints "3.49-30" for the ZLS-20HI+; this is read as 3.0 at 8 bar. The LS-10P to LS-30P models are not in the table because no data sheet for them is on file.
 
 Worked example (test S1): 4 × 300 L/min at 50%, 2 × 500 at 25%, 1 × 1000 at 100%; 6 bar at the tool.
-`base = 1850`, `required = 1850 × 1.1 × 1.2 = 2442 L/min = 2.442 m³/min = 86.24 CFM`, discharge 7 bar, `estimatedKw = 15.873`, band 13.431 to 18.315, suggested 18.5 kW (24.8 HP).
-At 8 bar at the tool (9 bar discharge) the estimate is `15.873 × 1.14 = 18.095 kW`.
+`base = 1850`, `required = 1850 × 1.2 = 2220 L/min = 2.22 m³/min = 78.40 CFM`, discharge 7 bar, `estimatedKw = 2.22 × 5.2 × 0.93 = 10.736`, band 9.497 to 11.768, suggested 11 kW (14.8 HP). Jaguar match: ZLS15Hi+ (2.60 m³/min at 7 bar).
+At 8 bar at the tool (9 bar discharge) the estimate is `2.22 × 5.2 × 1.07 = 12.352 kW` and no Jaguar model is matched.
 
-Limits: this is a demand tally, not a measurement. It ignores altitude and inlet temperature, and tool air figures come from makers' data for new tools.
+Limits: this is a demand tally, not a measurement. It ignores altitude and inlet temperature, and tool air figures come from makers' data for new tools. The Jaguar delivery figures are the maker's maximums for new machines.
 
 ## 2. Running cost and VSD payback — `runningCost(input)`
 
@@ -93,7 +108,18 @@ Limits: leaks are costed at full-load power, which is right for a load/unload ma
 ### `receiverSize({ flowM3min, pressureBandBar, cyclesPerMin, inletBarAbs })`
 Atlas Copco Compressed Air Manual formula for a load/unload compressor:
 `V = 0.25 × Q × p1 / (fmax × Δp)`, with `Q` in m³/min, `p1` inlet pressure in bar absolute (default 1.0), `fmax` cycles per minute (default 2, one cycle per 30 s) and `Δp` the load/unload band in bar (default 1.0) **[VET]**. Result in m³, reported in litres, plus the next standard receiver size.
-Test V1: 2.442 m³/min, 1.0 bar band gives `305.25 L`, suggested 500 L. With a 0.5 bar band, `610.5 L`, suggested 750 L.
+Test V1: 2.442 m³/min, 1.0 bar band gives `305.25 L`, suggested 500 L. With a 0.5 bar band, `610.5 L`, suggested 750 L. Test V4: 1.9 m³/min gives `237.5 L`, suggested 250 L.
+
+### `receiverForHp(hp)`
+The receiver VACS pairs with each compressor size in its package pricing sheet (Feb 2019). This is shown beside the formula result as VACS's usual practice.
+
+| Compressor | Receiver |
+|---|---|
+| up to 10 HP | 250 L |
+| above 10 to 40 HP | 500 L |
+| above 40 to 75 HP | 1,000 L |
+| above 75 to 150 HP | 1,500 L |
+| above 150 HP | `null` (quoted case by case) |
 
 ### `momCheck({ volumeL, pressureBar })`
 `barLitres = pressureBar × volumeL`. Treated as outside registration when pressure ≤ 0.5 bar or `barLitres ≤ 100`, following MOM's pressure vessel registration guidelines **[VET against the current MOM text]**.

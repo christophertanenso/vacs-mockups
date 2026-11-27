@@ -14,7 +14,7 @@ test('converts m3/min to CFM', () => near(C.m3minToCfm(2.442), 86.2385, 0.001));
 test('converts CFM to m3/min', () => near(C.cfmToM3min(100), 2.8317, 0.001));
 test('converts bar to psi', () => near(C.barToPsi(7), 101.5266, 0.001));
 
-// ---------- 1. sizing ----------
+// ---------- 1. sizing (revised: VACS 20% buffer, Jaguar-based motor power) ----------
 const S1 = {
   items: [
     { qty: 4, flowLpm: 300, usePct: 50 },
@@ -23,31 +23,44 @@ const S1 = {
   ],
   pointOfUseBar: 6,
 };
+const one = (flowLpm, pointOfUseBar, extra) => ({ items: [{ qty: 1, flowLpm, usePct: 100 }], pointOfUseBar, bufferPct: 0, ...extra });
 test('S1 sizing sums demand weighted by use', () => near(C.sizing(S1).baseLpm, 1850));
-test('S1 sizing adds default 10% leak and 20% growth', () => near(C.sizing(S1).requiredLpm, 2442));
-test('S1 sizing reports flow in m3/min', () => near(C.sizing(S1).requiredM3min, 2.442, 0.0005));
-test('S1 sizing reports flow in CFM', () => near(C.sizing(S1).requiredCfm, 86.24));
+test('S1 sizing adds the default 20% buffer only', () => near(C.sizing(S1).requiredLpm, 2220));
+test('S1 sizing reports flow in m3/min', () => near(C.sizing(S1).requiredM3min, 2.22, 0.0005));
+test('S1 sizing reports flow in CFM', () => near(C.sizing(S1).requiredCfm, 78.40));
 test('S1 sizing adds default 1 bar pressure drop', () => near(C.sizing(S1).dischargeBar, 7));
-test('S1 sizing estimates power at 6.5 kW per m3/min at 7 bar', () => near(C.sizing(S1).estimatedKw, 15.873, 0.001));
-test('S1 sizing gives a low power bound', () => near(C.sizing(S1).kwLow, 13.431, 0.001));
-test('S1 sizing gives a high power bound', () => near(C.sizing(S1).kwHigh, 18.315, 0.001));
-test('S1 sizing suggests the next standard motor size', () => assert.equal(C.sizing(S1).suggestedKw, 18.5));
-test('S1 sizing reports the suggestion in HP', () => near(C.sizing(S1).suggestedHp, 24.81));
-test('S2 sizing raises power 7% per bar above 7 bar', () =>
-  near(C.sizing({ ...S1, pointOfUseBar: 8 }).estimatedKw, 18.0952, 0.001));
+test('S1 sizing estimates motor power at 5.2 kW per m3/min at 8 bar', () => near(C.sizing(S1).estimatedKw, 10.736, 0.001));
+test('S1 sizing gives a low power bound', () => near(C.sizing(S1).kwLow, 9.497, 0.001));
+test('S1 sizing gives a high power bound', () => near(C.sizing(S1).kwHigh, 11.768, 0.001));
+test('S1 sizing suggests the next standard motor size', () => assert.equal(C.sizing(S1).suggestedKw, 11));
+test('S1 sizing reports the suggestion in HP', () => near(C.sizing(S1).suggestedHp, 14.75));
+test('S1 sizing matches the smallest Jaguar model that delivers the flow', () => assert.equal(C.sizing(S1).jaguar.model, 'ZLS15Hi+'));
+test('S1 sizing reports the Jaguar delivery interpolated at 7 bar', () => near(C.sizing(S1).jaguar.deliveryM3min, 2.6, 0.001));
+test('S1 sizing reports the Jaguar motor size', () => assert.equal(C.sizing(S1).jaguar.motorKw, 11));
+test('S2 sizing raises power 7% per bar above 8 bar', () =>
+  near(C.sizing({ ...S1, pointOfUseBar: 8 }).estimatedKw, 12.352, 0.001));
+test('S2 sizing matches no Jaguar model above 8 bar', () =>
+  assert.equal(C.sizing({ ...S1, pointOfUseBar: 8 }).jaguar, null));
 test('S3 sizing applies simultaneity', () =>
   near(C.sizing({ ...S1, simultaneityPct: 50 }).baseLpm, 925));
-test('S4 sizing honours zero leak and zero growth', () =>
-  near(C.sizing({ ...S1, leakAllowancePct: 0, growthPct: 0 }).requiredLpm, 1850));
-test('S5 sizing picks an exact standard size without rounding up', () => {
-  // 15 kW exactly: 15 / 6.5 m3/min, no margins
-  const r = C.sizing({ items: [{ qty: 1, flowLpm: 15000 / 6.5, usePct: 100 }], pointOfUseBar: 6, leakAllowancePct: 0, growthPct: 0 });
-  assert.equal(r.suggestedKw, 15);
-});
-test('S6 sizing returns null suggestion above the largest standard size', () => {
-  const r = C.sizing({ items: [{ qty: 1, flowLpm: 60000, usePct: 100 }], pointOfUseBar: 6 });
-  assert.equal(r.suggestedKw, null);
-});
+test('S4 sizing honours a zero buffer', () =>
+  near(C.sizing({ ...S1, bufferPct: 0 }).requiredLpm, 1850));
+test('S5 sizing picks an exact standard size without rounding up', () =>
+  assert.equal(C.sizing(one(15000 / (5.2 * 0.93), 6)).suggestedKw, 15));
+test('S6 sizing returns null suggestion above the largest standard size', () =>
+  assert.equal(C.sizing({ items: [{ qty: 1, flowLpm: 60000, usePct: 100 }], pointOfUseBar: 6 }).suggestedKw, null));
+test('S6 sizing matches no Jaguar model above the largest delivery', () =>
+  assert.equal(C.sizing(one(15000, 7)).jaguar, null));
+test('S7 sizing steps up to the next Jaguar model when one falls short', () =>
+  assert.equal(C.sizing(one(2700, 6)).jaguar.model, 'ZLS20Hi+'));
+test('S8 sizing uses the 6 bar delivery at 6 bar discharge', () =>
+  assert.equal(C.sizing(one(2700, 5)).jaguar.model, 'ZLS15Hi+'));
+test('S9 sizing uses the 8 bar delivery at 8 bar discharge', () =>
+  assert.equal(C.sizing(one(2700, 7)).jaguar.model, 'ZLS20Hi+'));
+test('S10 sizing uses the 6 bar delivery below 6 bar', () =>
+  near(C.sizing(one(1000, 3)).jaguar.deliveryM3min, 2.8, 0.001));
+test('S11 sizing accepts a model whose delivery equals the requirement', () =>
+  assert.equal(C.sizing(one(2400, 7)).jaguar.model, 'ZLS15Hi+'));
 test('sizing rejects an empty item list', () => assert.throws(() => C.sizing({ items: [], pointOfUseBar: 6 }), RangeError));
 test('sizing rejects use above 100%', () =>
   assert.throws(() => C.sizing({ items: [{ qty: 1, flowLpm: 100, usePct: 120 }], pointOfUseBar: 6 }), RangeError));
@@ -55,6 +68,7 @@ test('sizing rejects negative flow', () =>
   assert.throws(() => C.sizing({ items: [{ qty: 1, flowLpm: -5, usePct: 50 }], pointOfUseBar: 6 }), RangeError));
 test('sizing rejects a missing pressure', () =>
   assert.throws(() => C.sizing({ items: [{ qty: 1, flowLpm: 100, usePct: 50 }] }), RangeError));
+test('sizing rejects a negative buffer', () => assert.throws(() => C.sizing({ ...S1, bufferPct: -5 }), RangeError));
 
 // ---------- 2. running cost ----------
 const R1 = { motorKw: 37, hoursPerDay: 10, daysPerYear: 300, demandPct: 60, tariff: 0.2859, newUnitPrice: 30000, smeManufacturer: true };
@@ -109,6 +123,17 @@ test('V1 receiver suggests the next standard size', () => assert.equal(C.receive
 test('V2 receiver doubles for a 0.5 bar band', () => near(C.receiverSize({ flowM3min: 2.442, pressureBandBar: 0.5 }).litres, 610.5, 0.05));
 test('V2 receiver suggestion for a 0.5 bar band', () => assert.equal(C.receiverSize({ flowM3min: 2.442, pressureBandBar: 0.5 }).suggestedLitres, 750));
 test('V3 receiver halves when cycling twice as often', () => near(C.receiverSize({ flowM3min: 2.442, cyclesPerMin: 4 }).litres, 152.625, 0.05));
+test('V4 receiver suggests the 250 L size VACS uses', () => assert.equal(C.receiverSize({ flowM3min: 1.9 }).suggestedLitres, 250));
+test('VACS pairs a 250 L receiver with a 7.5 HP compressor', () => assert.equal(C.receiverForHp(7.5), 250));
+test('VACS pairs a 250 L receiver with a 10 HP compressor', () => assert.equal(C.receiverForHp(10), 250));
+test('VACS pairs a 500 L receiver with a 15 HP compressor', () => assert.equal(C.receiverForHp(15), 500));
+test('VACS pairs a 500 L receiver with a 40 HP compressor', () => assert.equal(C.receiverForHp(40), 500));
+test('VACS pairs a 1,000 L receiver with a 50 HP compressor', () => assert.equal(C.receiverForHp(50), 1000));
+test('VACS pairs a 1,000 L receiver with a 75 HP compressor', () => assert.equal(C.receiverForHp(75), 1000));
+test('VACS pairs a 1,500 L receiver with a 100 HP compressor', () => assert.equal(C.receiverForHp(100), 1500));
+test('VACS pairs a 1,500 L receiver with a 150 HP compressor', () => assert.equal(C.receiverForHp(150), 1500));
+test('no standard pairing above 150 HP', () => assert.equal(C.receiverForHp(200), null));
+test('receiverForHp rejects zero', () => assert.throws(() => C.receiverForHp(0), RangeError));
 test('receiver rejects a zero pressure band', () => assert.throws(() => C.receiverSize({ flowM3min: 2, pressureBandBar: 0 }), RangeError));
 test('receiver rejects zero flow', () => assert.throws(() => C.receiverSize({ flowM3min: 0 }), RangeError));
 

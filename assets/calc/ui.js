@@ -38,19 +38,23 @@
     rows.appendChild(tr);
   }
   function sizing() {
-    guard('szErr', ['szFlow', 'szP', 'szKw'], function () {
+    guard('szErr', ['szFlow', 'szP', 'szKw', 'szJag'], function () {
       var items = [].map.call(rows.children, function (tr) {
         var i = tr.querySelectorAll('input');
         return { qty: i[1].value === '' ? NaN : +i[1].value, flowLpm: i[2].value === '' ? NaN : +i[2].value, usePct: i[3].value === '' ? NaN : +i[3].value };
       });
-      var r = C.sizing({ items: items, pointOfUseBar: val('szBar'), pressureDropBar: val('szDrop'), simultaneityPct: val('szSim'), leakAllowancePct: val('szLeak'), growthPct: val('szGrow') });
+      var r = C.sizing({ items: items, pointOfUseBar: val('szBar'), pressureDropBar: val('szDrop'), simultaneityPct: val('szSim'), bufferPct: val('szBuf') });
       set('szFlow', r.requiredM3min.toFixed(2) + ' m³/min');
-      set('szFlow2', n0(r.requiredLpm) + ' L/min · ' + n0(r.requiredCfm) + ' CFM (before margins: ' + n0(r.baseLpm) + ' L/min)');
+      set('szFlow2', n0(r.requiredLpm) + ' L/min · ' + n0(r.requiredCfm) + ' CFM (before the buffer: ' + n0(r.baseLpm) + ' L/min)');
       set('szP', r.dischargeBar.toFixed(1) + ' bar');
       set('szP2', n0(C.barToPsi(r.dischargeBar)) + ' psi at the compressor');
       if (r.suggestedKw === null) { set('szKw', 'Above 250 kW'); set('szKw2', 'About ' + n0(r.estimatedKw) + ' kW. A system this size needs a site study.'); }
       else { set('szKw', r.suggestedKw + ' kW · ' + n0(r.suggestedHp) + ' HP'); set('szKw2', 'Estimated ' + r.estimatedKw.toFixed(1) + ' kW (range ' + r.kwLow.toFixed(1) + ' to ' + r.kwHigh.toFixed(1) + '), rounded up to a standard size'); }
+      if (r.jaguar) { set('szJag', r.jaguar.model); set('szJag2', r.jaguar.motorKw + ' kW motor, listed at ' + r.jaguar.deliveryM3min.toFixed(2) + ' m³/min at ' + r.dischargeBar.toFixed(1) + ' bar'); }
+      else if (r.dischargeBar > 8) { set('szJag', 'Ask us'); set('szJag2', 'our list covers 6 to 8 bar; higher pressures are specified case by case'); }
+      else { set('szJag', 'Ask us'); set('szJag2', 'above our largest listed model; this needs a site study'); }
     });
+    if (!$('szErr').hidden) { set('szFlow2', ''); set('szP2', ''); set('szKw2', ''); set('szJag2', ''); }
   }
   if (rows) {
     addRow('Assembly station', 300, 50, 4); addRow('Blow-off nozzle bank', 500, 25, 2); addRow('Packing machine', 1000, 100, 1);
@@ -108,10 +112,13 @@
   var label = { ok: 'OK', 'due-soon': 'Due within 90 days', overdue: 'Overdue' };
   function dueText(d) { return d.daysRemaining < 0 ? Math.abs(d.daysRemaining) + ' days overdue' : d.daysRemaining + ' days from today'; }
   function receiver() {
-    guard('rvErr', ['rvL', 'rvStd'], function () {
+    guard('rvErr', ['rvL', 'rvStd', 'rvPair'], function () {
       var r = C.receiverSize({ flowM3min: val('rvFlow'), pressureBandBar: val('rvBand') });
       set('rvL', n0(r.litres) + ' L'); set('rvStd', r.suggestedLitres === null ? 'Above 5,000 L' : n0(r.suggestedLitres) + ' L');
+      var pair = C.receiverForHp(val('rvHp'));
+      set('rvPair', pair === null ? 'Quoted case by case' : n0(pair) + ' L'); set('rvPair2', pair === null ? 'above 150 HP' : 'with a ' + val('rvHp') + ' HP compressor');
     });
+    if (!$('rvErr').hidden) set('rvPair2', '');
     guard('mmErr', ['mmReg', 'mmNext', 'mmHy'], function () {
       var c = C.momCheck({ volumeL: val('mmVol'), pressureBar: val('mmBar') });
       set('mmReg', c.registrable ? 'Registration needed' : 'Likely exempt');

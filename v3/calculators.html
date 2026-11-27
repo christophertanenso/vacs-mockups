@@ -83,6 +83,7 @@
       <p class="mono">Receiver size</p>
       <div class="row"><label for="rvFlow">Compressor output<small>m³/min free air delivery</small></label><input type="number" id="rvFlow" value="2.44" step="0.1" min="0.01"></div>
       <div class="row"><label for="rvBand">Load/unload pressure band<small>bar between cut-in and cut-out*</small></label><input type="number" id="rvBand" value="1" step="0.1" min="0.1"></div>
+      <div class="row"><label for="rvHp">Compressor motor size<small>HP, from the nameplate</small></label><input type="number" id="rvHp" value="15" step="0.5" min="0.5"></div>
       <p class="mono" style="margin-top:18px">MOM registration</p>
       <div class="row"><label for="mmVol">Receiver volume<small>litres, from the vessel nameplate</small></label><input type="number" id="mmVol" value="500" step="10" min="0"></div>
       <div class="row"><label for="mmBar">Safe working pressure<small>bar, from the vessel nameplate</small></label><input type="number" id="mmBar" value="10" step="0.5" min="0"></div>
@@ -96,6 +97,7 @@
       <div class="out">
         <div><span class="mono">Minimum receiver</span><b id="rvL">–</b><span>for a load/unload compressor</span></div>
         <div><span class="mono">Next standard size</span><b id="rvStd">–</b><span></span></div>
+        <div class="hi wide"><span class="mono">What VACS usually fits</span><b id="rvPair">–</b><span id="rvPair2"></span></div>
       </div>
       <div id="mmErr" class="err" hidden></div>
       <div class="out">
@@ -106,6 +108,7 @@
       <div class="caveat"><b>Estimate only.</b> Based on manufacturers' published data and MOM's published rules. The date that counts is the one on your MOM certificate. Speak to us for an accurate assessment.</div>
       <details class="how"><summary>How this is worked out</summary>
         <p>Receiver volume = <code>0.25 × flow × inlet pressure ÷ (cycles per minute × pressure band)</code>, allowing one load/unload cycle every 30 seconds. A variable-speed compressor can use a smaller receiver.</p>
+        <p>VACS's usual pairing: 250 L up to 10 HP, 500 L up to 40 HP, 1,000 L up to 75 HP, 1,500 L up to 150 HP.</p>
         <p>Registration: pressure × volume in bar-litres. A receiver at 0.5 bar or less, or at 100 bar-litres or less, is treated as outside registration.</p>
         <p>Due dates: examination every 24 months, hydrostatic test every 10 years. An Authorised Examiner can set a shorter interval for a particular vessel.</p>
       </details>
@@ -182,8 +185,7 @@
       <div class="row"><label for="szBar">Highest pressure needed at a tool<small>bar gauge</small></label><input type="number" id="szBar" value="6" step="0.5" min="1" max="40"></div>
       <div class="row"><label for="szDrop">Pressure drop to allow<small>Dryer, filters and pipework, bar*</small></label><input type="number" id="szDrop" value="1" step="0.1" min="0" max="5"></div>
       <div class="row"><label for="szSim">Share running at the same time<small>100% if you are unsure</small></label><input type="number" id="szSim" value="100" step="5" min="0" max="100"></div>
-      <div class="row"><label for="szLeak">Leak allowance<small>% of demand*</small></label><input type="number" id="szLeak" value="10" step="1" min="0" max="100"></div>
-      <div class="row"><label for="szGrow">Room for growth<small>% on top*</small></label><input type="number" id="szGrow" value="20" step="5" min="0" max="200"></div>
+      <div class="row"><label for="szBuf">Buffer<small>% on top of demand. VACS allows 20.</small></label><input type="number" id="szBuf" value="20" step="5" min="0" max="200"></div>
     </div>
     <div class="res">
       <p class="mono">Estimate</p>
@@ -192,11 +194,13 @@
         <div><span class="mono">Air flow needed</span><b id="szFlow">–</b><span id="szFlow2"></span></div>
         <div><span class="mono">Compressor pressure</span><b id="szP">–</b><span id="szP2"></span></div>
         <div class="hi wide"><span class="mono">Suggested motor size</span><b id="szKw">–</b><span id="szKw2"></span></div>
+        <div class="wide"><span class="mono">Matching Jaguar model</span><b id="szJag">–</b><span id="szJag2"></span></div>
       </div>
       <div class="caveat"><b>Estimate only.</b> Based on manufacturers' published data. Real figures vary case by case, especially with the age of the compressor. Speak to us for an accurate assessment.</div>
       <details class="how"><summary>How this is worked out</summary>
-        <p>Demand = sum of (quantity × L/min × share of time in use) × share running together. We then add the leak allowance and the growth margin.</p>
-        <p>Power is estimated at <code>6.5 kW per m³/min</code> at 7 bar (range 5.5 to 7.5), adjusted 7% for each bar above or below 7. The suggestion is the next standard motor size up.</p>
+        <p>Demand = sum of (quantity × L/min × share of time in use) × share running together. We then add a 20% buffer, as VACS does when quoting.</p>
+        <p>Motor size is estimated at <code>5.2 kW per m³/min</code> at 8 bar (range 4.6 to 5.7), taken from Jaguar's listed motor sizes and air delivery, and adjusted 7% for each bar above or below 8. The suggestion is the next standard motor size up.</p>
+        <p>The Jaguar match is the smallest Hi+ model whose listed air delivery at that pressure covers your flow. The list runs from 6 to 8 bar.</p>
         <p>A tally of tools is a starting point. Measuring your air use over a working week is the reliable way to size a compressor.</p>
       </details>
       <div class="actions"><a class="btn" href="index.html#contact">Get a technician to check it</a><button class="btn line" type="button" data-report="Compressor sizing">Email me the working</button></div>

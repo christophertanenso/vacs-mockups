@@ -11,8 +11,20 @@
   var GRID_KG_PER_KWH = 0.402;
   var EXAMPLE_TARIFF = 0.2859;
   var STANDARD_KW = [2.2, 4, 5.5, 7.5, 11, 15, 18.5, 22, 30, 37, 45, 55, 75, 90, 110, 132, 160, 200, 250];
-  var STANDARD_RECEIVER_L = [100, 150, 200, 270, 300, 500, 750, 1000, 1500, 2000, 3000, 5000];
-  var SP7 = { low: 5.5, typical: 6.5, high: 7.5 }; // kW per m3/min at 7 bar g
+  var STANDARD_RECEIVER_L = [100, 150, 200, 250, 270, 300, 500, 750, 1000, 1500, 2000, 3000, 5000];
+  // Motor (nameplate) kW per m3/min at 8 bar g, from Jaguar's listed motor size and air delivery.
+  var SP8 = { low: 4.6, typical: 5.2, high: 5.7 };
+  // Jaguar Hi+ models VACS sells: max air delivery in m3/min at 6 and 8 bar (Jaguar export list, March 2018).
+  var JAGUAR_HIPLUS = [
+    { model: 'ZLS15Hi+', motorKw: 11, q6: 2.8, q8: 2.4 },
+    { model: 'ZLS20Hi+', motorKw: 15, q6: 3.49, q8: 3.0 },
+    { model: 'ZLS30Hi+', motorKw: 22, q6: 4.7, q8: 4.2 },
+    { model: 'ZLS50Hi+', motorKw: 37, q6: 7.8, q8: 6.8 },
+    { model: 'ZLS75Hi+', motorKw: 55, q6: 12.7, q8: 11.0 },
+    { model: 'ZLS100Hi+', motorKw: 75, q6: 16.8, q8: 14.49 }
+  ];
+  // Receiver VACS pairs with each compressor size (VACS package pricing sheet, Feb 2019).
+  var VACS_RECEIVER_BY_HP = [[10, 250], [40, 500], [75, 1000], [150, 1500]];
   var PCT_PER_BAR = 7;
   var GRANT_SHARE = 0.7;
   var GRANT_CAP = 30000;
@@ -40,12 +52,20 @@
   function barToPsi(p) { return p * BAR_PSI; }
 
   // ---- 1. sizing ----
+  function jaguarMatch(requiredM3min, dischargeBar) {
+    if (dischargeBar > 8 + EPS) return null;
+    var t = Math.max(0, (dischargeBar - 6) / 2); // 0 at 6 bar or below, 1 at 8 bar
+    for (var i = 0; i < JAGUAR_HIPLUS.length; i++) {
+      var m = JAGUAR_HIPLUS[i], q = m.q6 + (m.q8 - m.q6) * t;
+      if (q >= requiredM3min - EPS) return { model: m.model, motorKw: m.motorKw, deliveryM3min: q };
+    }
+    return null;
+  }
   function sizing(input) {
     var items = input && input.items;
     if (!Array.isArray(items) || items.length === 0) fail('Add at least one air user');
     var simultaneity = num(opt(input.simultaneityPct, 100), 'Simultaneity', 0, 100) / 100;
-    var leak = num(opt(input.leakAllowancePct, 10), 'Leak allowance', 0, 100) / 100;
-    var growth = num(opt(input.growthPct, 20), 'Growth margin', 0, 200) / 100;
+    var buffer = num(opt(input.bufferPct, 20), 'Buffer', 0, 200) / 100;
     var pointOfUseBar = num(input.pointOfUseBar, 'Pressure at the tool', 0.1, 40);
     var dropBar = num(opt(input.pressureDropBar, 1), 'Pressure drop', 0, 5);
 
@@ -55,11 +75,11 @@
       sum += num(it.qty, label + 'quantity', 0) * num(it.flowLpm, label + 'air use', 0) * num(it.usePct, label + 'use', 0, 100) / 100;
     });
     var baseLpm = sum * simultaneity;
-    var requiredLpm = baseLpm * (1 + leak) * (1 + growth);
+    var requiredLpm = baseLpm * (1 + buffer);
     var requiredM3min = requiredLpm / 1000;
     var dischargeBar = pointOfUseBar + dropBar;
-    var corr = 1 + (PCT_PER_BAR / 100) * (dischargeBar - 7);
-    var estimatedKw = requiredM3min * SP7.typical * corr;
+    var corr = 1 + (PCT_PER_BAR / 100) * (dischargeBar - 8);
+    var estimatedKw = requiredM3min * SP8.typical * corr;
     var suggestedKw = nextStandard(STANDARD_KW, estimatedKw);
     return {
       baseLpm: baseLpm,
@@ -68,10 +88,11 @@
       requiredCfm: m3minToCfm(requiredM3min),
       dischargeBar: dischargeBar,
       estimatedKw: estimatedKw,
-      kwLow: requiredM3min * SP7.low * corr,
-      kwHigh: requiredM3min * SP7.high * corr,
+      kwLow: requiredM3min * SP8.low * corr,
+      kwHigh: requiredM3min * SP8.high * corr,
       suggestedKw: suggestedKw,
-      suggestedHp: suggestedKw === null ? null : kwToHp(suggestedKw)
+      suggestedHp: suggestedKw === null ? null : kwToHp(suggestedKw),
+      jaguar: jaguarMatch(requiredM3min, dischargeBar)
     };
   }
 
@@ -148,6 +169,12 @@
     var litres = 0.25 * q * inlet / (cycles * band) * 1000;
     return { litres: litres, suggestedLitres: nextStandard(STANDARD_RECEIVER_L, litres) };
   }
+  function receiverForHp(hp) {
+    num(hp, 'Compressor size', 0);
+    if (hp <= 0) fail('Compressor size must be above zero');
+    for (var i = 0; i < VACS_RECEIVER_BY_HP.length; i++) if (hp <= VACS_RECEIVER_BY_HP[i][0] + EPS) return VACS_RECEIVER_BY_HP[i][1];
+    return null;
+  }
   function momCheck(input) {
     var v = num(input.volumeL, 'Receiver volume', 0);
     var p = num(input.pressureBar, 'Working pressure', 0);
@@ -190,10 +217,10 @@
 
   return {
     constants: { HP_KW: HP_KW, M3MIN_CFM: M3MIN_CFM, BAR_PSI: BAR_PSI, GRID_KG_PER_KWH: GRID_KG_PER_KWH, EXAMPLE_TARIFF: EXAMPLE_TARIFF,
-      STANDARD_KW: STANDARD_KW, STANDARD_RECEIVER_L: STANDARD_RECEIVER_L, SP7: SP7, PCT_PER_BAR: PCT_PER_BAR, GRANT_SHARE: GRANT_SHARE, GRANT_CAP: GRANT_CAP },
+      STANDARD_KW: STANDARD_KW, STANDARD_RECEIVER_L: STANDARD_RECEIVER_L, SP8: SP8, JAGUAR_HIPLUS: JAGUAR_HIPLUS, PCT_PER_BAR: PCT_PER_BAR, GRANT_SHARE: GRANT_SHARE, GRANT_CAP: GRANT_CAP },
     hpToKw: hpToKw, kwToHp: kwToHp, m3minToCfm: m3minToCfm, cfmToM3min: cfmToM3min, barToPsi: barToPsi,
     sizing: sizing, runningCost: runningCost,
     leakPctFromTest: leakPctFromTest, leakCost: leakCost, pressureSaving: pressureSaving,
-    receiverSize: receiverSize, momCheck: momCheck, addMonths: addMonths, momDates: momDates
+    receiverSize: receiverSize, receiverForHp: receiverForHp, momCheck: momCheck, addMonths: addMonths, momDates: momDates
   };
 });
