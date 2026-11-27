@@ -1,0 +1,6 @@
+{
+  "name": "vacs-mockups",
+  "private": true,
+  "description": "Draft landing page mockups for VACS Compressors (review only)",
+  "scripts": { "test": "node --test tests/calc.test.js" }
+}
