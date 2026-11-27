@@ -2,7 +2,7 @@
 
 Status: draft for review by VACS. Every default marked **[VET]** needs sign-off from a compressor engineer before the site goes live.
 
-The four calculators share one pure module, `v4/js/calc.js`. It has no DOM access, so the same code runs in the browser and under `node --test`. The tests in `tests/calc.test.js` were written from this spec before the code.
+The four calculators share one pure module, `assets/calc/calc.js`. It has no DOM access, so the same code runs in the browser and under `node --test`. The tests in `tests/calc.test.js` were written from this spec before the code.
 
 Caveat shown beside every result:
 

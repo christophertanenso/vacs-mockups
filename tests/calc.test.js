@@ -1,8 +1,8 @@
-// Tests written from v4/CALCULATOR-SPEC.md before the implementation.
+// Tests written from assets/calc/CALCULATOR-SPEC.md before the implementation.
 // Expected values were worked out by hand arithmetic, independently of calc.js.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const C = require('../v4/js/calc.js');
+const C = require('../assets/calc/calc.js');
 
 const near = (actual, expected, tol = 0.01) =>
   assert.ok(Math.abs(actual - expected) <= tol, `expected ${expected} ± ${tol}, got ${actual}`);

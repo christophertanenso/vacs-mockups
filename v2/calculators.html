@@ -4,20 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>VACS Compressors | Compressed air calculators</title>
+<title>VACS Compressors | Calculators (mockup 2)</title>
 <link rel="icon" href="../assets/vacs-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="../assets/calc/calc.css">
 </head>
-<body>
-<div class="review"><span><b>Draft mockup</b> · Version 4: calculators</span><a href="../v1/">1 Adviser</a><a href="../v2/">2 Engineer</a><a href="../v3/">3 Workshop</a><a class="on" href="../v4/">4 Combined</a><span>Defaults marked * await sign-off by VACS</span></div>
-
-<div class="util"><div class="wrap mono"><span>Blk 3028A Ubi Road 3, #01-88, Singapore 408657</span><span>Hotline <a href="tel:+6567423995">6742 3995</a> / <a href="mailto:vinair@singnet.com.sg">vinair@singnet.com.sg</a></span></div></div>
+<body class="t-engineer">
+<div class="review"><span><b>Draft mockup</b> · Version 2 of 3: The Engineer · calculators</span><a href="../v1/">1 Adviser</a><a class="on" href="../v2/">2 Engineer</a><a href="../v3/">3 Workshop</a><span>Defaults marked * await sign-off by VACS</span></div>
 <header class="site"><div class="wrap">
-  <a href="index.html"><img src="../assets/vacs-logo.svg" alt="VACS Compressors"></a>
-  <nav><a href="index.html#plans">Service plans</a><a href="index.html#brands">Brands</a><a class="calc" href="calculators.html">Calculators</a><a href="index.html#replace">New compressors</a><a href="index.html#proof">Track record</a><a href="index.html#contact">Contact</a></nav>
+  <a class="logo" href="index.html"><img src="../assets/vacs-logo.svg" alt="VACS Compressors"></a>
+  <a class="back" href="index.html">Back to the main page</a>
   <a class="btn" href="index.html#contact">Book a free fleet health check</a>
 </div></header>
 
@@ -28,12 +26,7 @@
   <h1>Work out the numbers before you call anyone</h1>
   <p class="lede">Four tools built on published engineering methods. Each one shows its working, so your own engineer can check it.</p>
   <div class="caveat"><b>Please read.</b> Results are based on manufacturers' published data. Real figures vary case by case, especially with the age of the compressor. Speak to us for an accurate assessment.</div>
-  <div class="toolnav">
-    <a href="#sizing"><span class="mono">01</span>Compressor sizing</a>
-    <a href="#running"><span class="mono">02</span>Running cost and payback</a>
-    <a href="#leaks"><span class="mono">03</span>Leak and pressure cost</a>
-    <a href="#receiver"><span class="mono">04</span>Receiver and MOM due dates</a>
-  </div>
+  <div class="toolnav"><a href="#sizing"><span class="mono">01</span>Compressor sizing</a><a href="#running"><span class="mono">02</span>Running cost and payback</a><a href="#leaks"><span class="mono">03</span>Leak and pressure cost</a><a href="#receiver"><span class="mono">04</span>Receiver and MOM due dates</a></div>
 </section>
 
 <!-- 1 SIZING -->
@@ -147,7 +140,7 @@
       <p class="mono" style="margin-top:18px">Pressure setting</p>
       <div class="row"><label for="prNow">Pressure setting now<small>bar</small></label><input type="number" id="prNow" value="8" step="0.1" min="1" max="40"></div>
       <div class="row"><label for="prTo">Pressure you could run at<small>bar. Up to 2 bar lower.</small></label><input type="number" id="prTo" value="7" step="0.1" min="1" max="40"></div>
-      <div class="row"><label for="prKwh">Compressor electricity per year<small>kWh. Take it from calculator 02, or your sub-meter.</small></label><input type="number" id="prKwh" value="84457" step="100" min="0"></div>
+      <div class="row"><label for="prKwh">Compressor electricity per year<small>kWh. Take it from the running cost calculator, or your sub-meter.</small></label><input type="number" id="prKwh" value="84457" step="100" min="0"></div>
     </div>
     <div class="res">
       <p class="mono">Estimate</p>
@@ -173,7 +166,7 @@
 </section>
 
 <!-- 4 RECEIVER AND MOM -->
-<section id="receiver" style="border-bottom:0">
+<section id="receiver">
   <div class="sec-h"><span class="mono">04 / Receiver and MOM</span><h2>Is my air receiver the right size, and when is it due?</h2></div>
   <div class="tool">
     <div>
@@ -224,11 +217,11 @@
 
 <footer><div class="wrap">
   <span class="plate"><img src="../assets/vacs-logo.svg" alt="VACS Compressors"></span>
-  <span>Draft mockup for review. Calculator methods and defaults are set out in CALCULATOR-SPEC.md and await sign-off by VACS. Tariff, grant and MOM terms as published, checked November 2026.</span>
+  <span>Draft mockup for review. Calculator methods and defaults are set out in assets/calc/CALCULATOR-SPEC.md and await sign-off by VACS. Tariff, grant and MOM terms as published, checked November 2026.</span>
   <a href="tel:+6567423995">6742 3995</a>
 </div></footer>
 
-<script src="js/calc.js"></script>
-<script src="js/ui.js"></script>
+<script src="../assets/calc/calc.js"></script>
+<script src="../assets/calc/ui.js"></script>
 </body>
 </html>

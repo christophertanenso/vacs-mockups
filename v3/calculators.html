@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VACS Compressors | Calculators (mockup 3)</title>
+<link rel="icon" href="../assets/vacs-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/calc/calc.css">
+</head>
+<body class="t-workshop">
+<div class="review"><span><b>Draft mockup</b> · Version 3 of 3: The Workshop · calculators</span><a href="../v1/">1 Adviser</a><a href="../v2/">2 Engineer</a><a class="on" href="../v3/">3 Workshop</a><span>Defaults marked * await sign-off by VACS</span></div>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html"><img src="../assets/vacs-logo.svg" alt="VACS Compressors"></a>
+  <a class="back" href="index.html">Back to the main page</a>
+  <a class="btn" href="index.html#contact">WhatsApp a nameplate photo</a>
+</div></header>
+
+<main class="wrap">
+
+<section style="padding-bottom:34px">
+  <p class="mono">Quick checks</p>
+  <h1>Four checks you can do today</h1>
+  <p class="lede">A stopwatch and the nameplate are all you need. Find out what leaks cost you, when the air receiver is due, what the machine costs to run and what size the next one should be.</p>
+  <div class="caveat"><b>Please read.</b> Results are based on manufacturers' published data. Real figures vary case by case, especially with the age of the compressor. Speak to us for an accurate assessment.</div>
+  <div class="toolnav"><a href="#leaks"><span class="mono">01</span>Leak and pressure cost</a><a href="#receiver"><span class="mono">02</span>Receiver and MOM due dates</a><a href="#running"><span class="mono">03</span>Running cost and payback</a><a href="#sizing"><span class="mono">04</span>Compressor sizing</a></div>
+</section>
+
+<!-- 3 LEAKS AND PRESSURE -->
+<section id="leaks">
+  <div class="sec-h"><span class="mono">01 / Leaks and pressure</span><h2>What are leaks costing me?</h2></div>
+  <div class="tool">
+    <div>
+      <p class="mono">Leak test</p>
+      <p>With every air user shut off, time the compressor over a few cycles. Whatever it delivers is going out through leaks.</p>
+      <div class="row"><label for="lkMode">How do you want to enter the leak?</label><select id="lkMode"><option value="test" selected>Timed test</option><option value="pct">I know the %</option></select></div>
+      <div id="lkTest">
+        <div class="row"><label for="lkLoad">Time running loaded<small>seconds, total over the test</small></label><input type="number" id="lkLoad" value="40" min="0" step="1"></div>
+        <div class="row"><label for="lkUnl">Time running unloaded<small>seconds, total over the test</small></label><input type="number" id="lkUnl" value="120" min="0" step="1"></div>
+      </div>
+      <div id="lkPctRow" hidden>
+        <div class="row"><label for="lkPct">Leak as % of compressor output<small>A poorly maintained plant is often 20 to 30</small></label><input type="number" id="lkPct" value="25" min="0" max="100" step="1"></div>
+      </div>
+      <div class="row"><label for="lkSize">Compressor motor size<small>kW, from the nameplate</small></label><input type="number" id="lkSize" value="37" min="0.5" step="0.5"></div>
+      <div class="row"><label for="lkHrs">Hours the system is pressurised per year<small>8,760 if it is never switched off</small></label><input type="number" id="lkHrs" value="3000" min="0" max="8784" step="100"></div>
+      <div class="row"><label for="lkTar">Electricity price<small>S$ per kWh</small></label><input type="number" id="lkTar" value="0.2859" step="0.01" min="0"></div>
+      <p class="mono" style="margin-top:18px">Pressure setting</p>
+      <div class="row"><label for="prNow">Pressure setting now<small>bar</small></label><input type="number" id="prNow" value="8" step="0.1" min="1" max="40"></div>
+      <div class="row"><label for="prTo">Pressure you could run at<small>bar. Up to 2 bar lower.</small></label><input type="number" id="prTo" value="7" step="0.1" min="1" max="40"></div>
+      <div class="row"><label for="prKwh">Compressor electricity per year<small>kWh. Take it from the running cost calculator, or your sub-meter.</small></label><input type="number" id="prKwh" value="84457" step="100" min="0"></div>
+    </div>
+    <div class="res">
+      <p class="mono">Estimate</p>
+      <div id="lkErr" class="err" hidden></div>
+      <div class="out">
+        <div><span class="mono">Leak rate</span><b id="lkRate">–</b><span>of compressor output</span></div>
+        <div><span class="mono">Leaks cost</span><b id="lkCost">–</b><span id="lkCost2"></span></div>
+      </div>
+      <div id="prErr" class="err" hidden></div>
+      <div class="out">
+        <div class="hi wide"><span class="mono">Lowering the pressure saves</span><b id="prSave">–</b><span id="prSave2"></span></div>
+      </div>
+      <div class="caveat"><b>Estimate only.</b> Based on manufacturers' published data. Real figures vary case by case, especially with the age of the compressor. Speak to us for an accurate assessment.</div>
+      <details class="how"><summary>How this is worked out</summary>
+        <p>Leak rate = loaded time ÷ (loaded + unloaded time), with all air users off.</p>
+        <p>Leak cost = <code>input kW × leak rate × hours pressurised × price</code>, with input kW = motor kW ÷ 0.92.</p>
+        <p>Pressure: each bar lower saves about 7% of compressor electricity (US Department of Energy guidance of about 1% per 2 psi). The rule holds for small changes only, so the tool stops at 2 bar.</p>
+        <p>The timed test only works on a load/unload compressor. For a variable-speed or modulating machine, an ultrasonic leak survey is the way to measure.</p>
+      </details>
+      <div class="actions"><a class="btn" href="index.html#contact">Book a leak survey</a><button class="btn line" type="button" data-report="Leak and pressure cost">Email me the working</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 RECEIVER AND MOM -->
+<section id="receiver">
+  <div class="sec-h"><span class="mono">02 / Receiver and MOM</span><h2>When is my air receiver due?</h2></div>
+  <div class="tool">
+    <div>
+      <p class="mono">Receiver size</p>
+      <div class="row"><label for="rvFlow">Compressor output<small>m³/min free air delivery</small></label><input type="number" id="rvFlow" value="2.44" step="0.1" min="0.01"></div>
+      <div class="row"><label for="rvBand">Load/unload pressure band<small>bar between cut-in and cut-out*</small></label><input type="number" id="rvBand" value="1" step="0.1" min="0.1"></div>
+      <p class="mono" style="margin-top:18px">MOM registration</p>
+      <div class="row"><label for="mmVol">Receiver volume<small>litres, from the vessel nameplate</small></label><input type="number" id="mmVol" value="500" step="10" min="0"></div>
+      <div class="row"><label for="mmBar">Safe working pressure<small>bar, from the vessel nameplate</small></label><input type="number" id="mmBar" value="10" step="0.5" min="0"></div>
+      <p class="mono" style="margin-top:18px">Due dates</p>
+      <div class="row"><label for="mmExam">Last examination by an Authorised Examiner<small>From the MOM certificate</small></label><input type="date" id="mmExam" value="2025-03-15"></div>
+      <div class="row"><label for="mmHydro">Last hydrostatic test<small>Optional</small></label><input type="date" id="mmHydro" value="2018-06-01"></div>
+    </div>
+    <div class="res">
+      <p class="mono">Estimate</p>
+      <div id="rvErr" class="err" hidden></div>
+      <div class="out">
+        <div><span class="mono">Minimum receiver</span><b id="rvL">–</b><span>for a load/unload compressor</span></div>
+        <div><span class="mono">Next standard size</span><b id="rvStd">–</b><span></span></div>
+      </div>
+      <div id="mmErr" class="err" hidden></div>
+      <div class="out">
+        <div class="wide"><span class="mono">MOM registration</span><b id="mmReg">–</b><span id="mmReg2"></span></div>
+        <div><span class="mono">Next examination</span><b id="mmNext">–</b><span id="mmNext2"></span></div>
+        <div><span class="mono">Next hydrotest</span><b id="mmHy">–</b><span id="mmHy2"></span></div>
+      </div>
+      <div class="caveat"><b>Estimate only.</b> Based on manufacturers' published data and MOM's published rules. The date that counts is the one on your MOM certificate. Speak to us for an accurate assessment.</div>
+      <details class="how"><summary>How this is worked out</summary>
+        <p>Receiver volume = <code>0.25 × flow × inlet pressure ÷ (cycles per minute × pressure band)</code>, allowing one load/unload cycle every 30 seconds. A variable-speed compressor can use a smaller receiver.</p>
+        <p>Registration: pressure × volume in bar-litres. A receiver at 0.5 bar or less, or at 100 bar-litres or less, is treated as outside registration.</p>
+        <p>Due dates: examination every 24 months, hydrostatic test every 10 years. An Authorised Examiner can set a shorter interval for a particular vessel.</p>
+      </details>
+      <div class="actions"><a class="btn" href="index.html#contact">Have us track your due dates</a><button class="btn line" type="button" data-report="Receiver and MOM due dates">Email me the working</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 RUNNING COST -->
+<section id="running">
+  <div class="sec-h"><span class="mono">03 / Running cost</span><h2>What does it cost to run?</h2></div>
+  <div class="tool">
+    <div>
+      <div class="row"><label for="rcSize">Motor size<small>From the nameplate</small></label><input type="number" id="rcSize" value="37" step="0.5" min="0.5"></div>
+      <div class="row"><label for="rcUnit">Unit</label><select id="rcUnit"><option value="kw" selected>kW</option><option value="hp">HP</option></select></div>
+      <div class="row"><label for="rcHrs">Hours run per day</label><input type="number" id="rcHrs" value="10" step="1" min="0" max="24"></div>
+      <div class="row"><label for="rcDays">Days run per year</label><input type="number" id="rcDays" value="300" step="5" min="0" max="366"></div>
+      <div class="row"><label for="rcLoad">Average air demand <input type="range" id="rcLoad" min="5" max="100" value="60"><small>Share of what the compressor can deliver. The controller's loaded-hours figure divided by run hours is a good guide.</small></label><span class="v" id="rcLoadV"></span></div>
+      <div class="row"><label for="rcTar">Electricity price<small>S$ per kWh, before GST. Example: SP low-tension rate, Q4 2026</small></label><input type="number" id="rcTar" value="0.2859" step="0.01" min="0"></div>
+      <div class="row"><label for="rcPrice">Quoted price of a new variable-speed unit<small>S$, installed. Enter your quote.</small></label><input type="number" id="rcPrice" value="30000" step="1000" min="0"></div>
+      <label class="chk" for="rcSme"><input type="checkbox" id="rcSme"> We are an SME manufacturer (SSIC 10 to 32), so the Energy Efficiency Grant may apply</label>
+      <details class="how"><summary>Engineering assumptions (change if you know yours)</summary>
+        <div class="row"><label for="rcEff">Motor efficiency %*</label><input type="number" id="rcEff" value="92" step="1" min="50" max="100"></div>
+        <div class="row"><label for="rcUnl">Power when running unloaded, % of full load*<small>Typically 15 to 35</small></label><input type="number" id="rcUnl" value="25" step="1" min="0" max="100"></div>
+        <div class="row"><label for="rcMin">Variable-speed minimum speed %*</label><input type="number" id="rcMin" value="20" step="1" min="0" max="100"></div>
+        <div class="row"><label for="rcLoss">Variable-speed drive loss %*</label><input type="number" id="rcLoss" value="3" step="0.5" min="0" max="20"></div>
+      </details>
+    </div>
+    <div class="res">
+      <p class="mono">Estimate</p>
+      <div id="rcErr" class="err" hidden></div>
+      <div class="out">
+        <div><span class="mono">Fixed speed now</span><b id="rcFix">–</b><span id="rcFix2"></span></div>
+        <div><span class="mono">Variable speed</span><b id="rcVsd">–</b><span id="rcVsd2"></span></div>
+        <div><span class="mono">Difference</span><b id="rcSave">–</b><span id="rcSave2"></span></div>
+        <div><span class="mono">Possible grant</span><b id="rcGrant">–</b><span id="rcGrant2"></span></div>
+        <div class="hi wide"><span class="mono">Payback on the new unit</span><b id="rcPay">–</b><span id="rcPay2"></span></div>
+      </div>
+      <div class="caveat"><b>Estimate only.</b> Based on manufacturers' published data. Real figures vary case by case, especially with the age of the compressor. Speak to us for an accurate assessment.</div>
+      <details class="how"><summary>How this is worked out</summary>
+        <p>Input power = motor kW ÷ motor efficiency. Hours = hours per day × days per year.</p>
+        <p>Fixed speed (load/unload): <code>input kW × (demand + (1 − demand) × unloaded power) × hours</code>.</p>
+        <p>Variable speed: <code>input kW × demand × (1 + drive loss) × hours</code>, never below minimum speed.</p>
+        <p>Grant: up to 70% of the quote, capped at S$30,000, for SME manufacturers. The government decides every grant. CO2 uses Singapore's grid factor of 0.402 kg per kWh (EMA, 2024).</p>
+        <p>The saving depends on demand. A compressor that runs near full load all day gains nothing from variable speed, and the calculator will say so.</p>
+      </details>
+      <div class="actions"><a class="btn" href="index.html#contact">Get a technician to check it</a><button class="btn line" type="button" data-report="Running cost and payback">Email me the working</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1 SIZING -->
+<section id="sizing">
+  <div class="sec-h"><span class="mono">04 / Sizing</span><h2>What size should the next one be?</h2></div>
+  <div class="tool">
+    <div>
+      <p>List everything that uses compressed air. Use the air figure from each tool's data sheet where you have it.</p>
+      <div class="scroll" style="border-width:1px"><table class="items" style="min-width:420px">
+        <thead><tr><th>Air user</th><th>Qty</th><th>L/min each</th><th>In use %</th><th></th></tr></thead>
+        <tbody id="szRows"></tbody>
+      </table></div>
+      <div class="addrow">
+        <select id="szPreset" aria-label="Add a typical air user">
+          <option value="">Add a typical air user…</option>
+          <option value="Blow gun|250|10">Blow gun, about 250 L/min*</option>
+          <option value="Impact wrench 1/2 in|170|20">Impact wrench 1/2 in, about 170 L/min*</option>
+          <option value="Die grinder|230|30">Die grinder, about 230 L/min*</option>
+          <option value="Spray gun|300|40">Spray gun, about 300 L/min*</option>
+          <option value="Pneumatic machine or cylinder|100|60">Pneumatic machine, about 100 L/min*</option>
+          <option value="Other air user|0|50">Blank row</option>
+        </select>
+        <button class="btn line sm" type="button" id="szAdd">Add row</button>
+      </div>
+      <div class="row"><label for="szBar">Highest pressure needed at a tool<small>bar gauge</small></label><input type="number" id="szBar" value="6" step="0.5" min="1" max="40"></div>
+      <div class="row"><label for="szDrop">Pressure drop to allow<small>Dryer, filters and pipework, bar*</small></label><input type="number" id="szDrop" value="1" step="0.1" min="0" max="5"></div>
+      <div class="row"><label for="szSim">Share running at the same time<small>100% if you are unsure</small></label><input type="number" id="szSim" value="100" step="5" min="0" max="100"></div>
+      <div class="row"><label for="szLeak">Leak allowance<small>% of demand*</small></label><input type="number" id="szLeak" value="10" step="1" min="0" max="100"></div>
+      <div class="row"><label for="szGrow">Room for growth<small>% on top*</small></label><input type="number" id="szGrow" value="20" step="5" min="0" max="200"></div>
+    </div>
+    <div class="res">
+      <p class="mono">Estimate</p>
+      <div id="szErr" class="err" hidden></div>
+      <div class="out" id="szOut">
+        <div><span class="mono">Air flow needed</span><b id="szFlow">–</b><span id="szFlow2"></span></div>
+        <div><span class="mono">Compressor pressure</span><b id="szP">–</b><span id="szP2"></span></div>
+        <div class="hi wide"><span class="mono">Suggested motor size</span><b id="szKw">–</b><span id="szKw2"></span></div>
+      </div>
+      <div class="caveat"><b>Estimate only.</b> Based on manufacturers' published data. Real figures vary case by case, especially with the age of the compressor. Speak to us for an accurate assessment.</div>
+      <details class="how"><summary>How this is worked out</summary>
+        <p>Demand = sum of (quantity × L/min × share of time in use) × share running together. We then add the leak allowance and the growth margin.</p>
+        <p>Power is estimated at <code>6.5 kW per m³/min</code> at 7 bar (range 5.5 to 7.5), adjusted 7% for each bar above or below 7. The suggestion is the next standard motor size up.</p>
+        <p>A tally of tools is a starting point. Measuring your air use over a working week is the reliable way to size a compressor.</p>
+      </details>
+      <div class="actions"><a class="btn" href="index.html#contact">Get a technician to check it</a><button class="btn line" type="button" data-report="Compressor sizing">Email me the working</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="report" hidden style="border-bottom:0;padding-top:0">
+  <form class="box lead" id="reportForm">
+    <h3 id="reportTitle">Email me the working</h3>
+    <p style="margin:0">We'll send a PDF with your inputs, the formulas and the assumptions.</p>
+    <div class="f2"><label class="mono" for="rpName">Name<input id="rpName" required></label><label class="mono" for="rpCo">Company<input id="rpCo" required></label></div>
+    <div class="f2"><label class="mono" for="rpMail">Work email<input id="rpMail" type="email" required></label><label class="mono" for="rpTel">Phone or WhatsApp<input id="rpTel" type="tel"></label></div>
+    <button class="btn" type="submit">Send my report</button>
+  </form>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span class="plate"><img src="../assets/vacs-logo.svg" alt="VACS Compressors"></span>
+  <span>Draft mockup for review. Calculator methods and defaults are set out in assets/calc/CALCULATOR-SPEC.md and await sign-off by VACS. Tariff, grant and MOM terms as published, checked November 2026.</span>
+  <a href="tel:+6567423995">6742 3995</a>
+</div></footer>
+
+<script src="../assets/calc/calc.js"></script>
+<script src="../assets/calc/ui.js"></script>
+</body>
+</html>

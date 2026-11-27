@@ -152,6 +152,34 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:ce
 .stick a{padding:17px 12px;text-align:center;text-decoration:none;font-size:1.02rem}
 .stick .c{background:#fff;color:#121212}.stick .w{background:#1f9d55;color:#fff}.stick .q{background:var(--orange);color:#121212}
 
+
+.plans{background:var(--ink)}
+.plans .head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:38px}
+.plans .head p{font-size:1.1rem;color:var(--fog);margin:0}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr)}
+.pgrid .tile{min-height:0;cursor:default}
+.pgrid .tile:hover{background:var(--coal);transform:none}
+.pgrid .tile:hover small{color:var(--orange)}.pgrid .tile:hover p{color:var(--fog)}
+.pgrid ul{margin:12px 0 0;padding-left:18px;color:var(--fog);font-size:.93rem;display:grid;gap:6px}
+.punch{font-family:"Barlow Condensed";font-weight:800;text-transform:uppercase;font-size:clamp(1.6rem,3.4vw,2.6rem);line-height:1;margin:38px 0 0}
+.checks{background:#fff;color:var(--ink)}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);border:3px solid var(--ink);margin-top:34px}
+.cgrid a{padding:24px;border-right:1px solid #cfd5db;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:background .16s,color .16s}
+.cgrid a:last-child{border-right:0}
+.cgrid a:hover{background:var(--ink);color:#fff}
+.cgrid small{font-family:"Barlow Semi Condensed";font-weight:600;letter-spacing:.14em;color:var(--orange);text-transform:uppercase}
+.cgrid span{font-size:.93rem;color:#3a424a}.cgrid a:hover span{color:var(--fog)}
+.cgrid .go{margin-top:auto;padding-top:10px;font-family:"Barlow Condensed";font-weight:800;font-size:1.4rem;color:inherit}
+.caveat{border-left:5px solid var(--orange);background:#fff3ea;color:#121212;padding:14px 18px;font-size:.9rem;margin-top:22px}
+.range{padding:0 28px 84px;max-width:1320px;margin:0 auto}
+.range h3{margin-bottom:8px}
+.range>p{color:var(--fog);max-width:70ch}
+.mwall{display:grid;grid-template-columns:repeat(5,1fr);border-top:3px solid var(--orange);border-left:1px solid #40464d;margin-top:22px}
+.mwall div{padding:18px 16px;border-right:1px solid #40464d;border-bottom:1px solid #40464d;background:var(--coal)}
+.mwall b{font-family:"Barlow Condensed";font-weight:800;font-size:1.7rem;display:block;line-height:1}
+.mwall span{font-size:.84rem;color:var(--fog)}
+.mwall i{font-style:normal;color:var(--orange);font-family:"Barlow Semi Condensed";font-weight:700;letter-spacing:.08em}
+@media (max-width:980px){.plans .head{grid-template-columns:1fr}.pgrid{grid-template-columns:1fr}.pgrid .tile{border-right:0}.cgrid{grid-template-columns:1fr 1fr}.cgrid a{border-bottom:1px solid #cfd5db}.cgrid a:nth-child(2n){border-right:0}.mwall{grid-template-columns:repeat(2,1fr)}.range{padding:0 28px 60px}}
 /* motion: fast, physical */
 .sl{opacity:0;transform:translateY(34px)}
 .sl.in{opacity:1;transform:none;transition:opacity .28s ease-out,transform .34s cubic-bezier(.3,1.5,.5,1)}
@@ -189,7 +217,7 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:ce
 
 <header class="site"><div class="wrap">
   <a class="plate" href="#top"><img src="../assets/vacs-logo.svg" alt="VACS Compressors"></a>
-  <nav><a href="#services">Services</a><a href="#brands">Brands</a><a href="#grant">Jaguar + grant</a><a href="#where">Proof</a><a href="#crew">Crew</a></nav>
+  <nav><a href="#services">Services</a><a href="#brands">Brands</a><a href="#plans">Plans</a><a href="calculators.html">Quick checks</a><a href="#grant">Jaguar + grant</a><a href="#where">Proof</a></nav>
   <a class="tel" href="tel:+6567423995"><small>Hotline</small>6742 3995</a>
   <a class="btn" href="#contact">WhatsApp us</a>
 </div></header>
@@ -208,16 +236,16 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:ce
 
 <div class="tiles"><div class="wrap">
   <a class="tile sl" href="#contact"><small>01 · Urgent</small><h3>My compressor is down</h3><p>Fault code on the screen or it won't start. We diagnose and repair.</p><span class="go">Get help →</span></a>
-  <a class="tile sl" href="#services"><small>02 · Planned</small><h3>I need regular servicing</h3><p>One contract for every brand you run, with a written report each visit.</p><span class="go">See plans →</span></a>
+  <a class="tile sl" href="#plans"><small>02 · Planned</small><h3>I need regular servicing</h3><p>One contract for every brand you run, with a written report each visit.</p><span class="go">See plans →</span></a>
   <a class="tile sl" href="#grant"><small>03 · Buying</small><h3>I'm buying a compressor</h3><p>We size it first. Manufacturers can get up to 70% funded.</p><span class="go">Size + grant →</span></a>
   <a class="tile sl" href="#contact"><small>04 · Parts</small><h3>I need parts</h3><p>Filters, oil and separators matched to your original part number.</p><span class="go">Ask for a part →</span></a>
 </div></div>
 
 <section class="nums" style="margin-top:96px"><div class="wrap">
   <div class="sl"><b>1993</b><span>On the tools since</span></div>
-  <div class="sl"><b>24</b><span>Brands serviced, approx.</span></div>
-  <div class="sl"><b>10</b><span>EEG-listed Jaguar models</span></div>
-  <div class="sl"><b>70%</b><span>Top grant rate for SME manufacturers</span></div>
+  <div class="sl"><b>11,528*</b><span>Job reports on file, 2001 to mid-2014</span></div>
+  <div class="sl"><b>26*</b><span>Brands found in our service records</span></div>
+  <div class="sl"><b>10</b><span>Jaguar models, all EEG-listed</span></div>
 </div></section>
 
 <section class="brands" id="brands"><div class="wrap">
@@ -244,6 +272,28 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:ce
   </div>
 </div></section>
 
+<section class="plans" id="plans"><div class="wrap">
+  <div class="head"><div><span class="kick">After the fix</span><h2>Stop it happening again.</h2></div><p>Most breakdowns we attend come down to servicing that was skipped. A contract puts every machine on a schedule by running hours, whatever the brand, with a written report after each visit.</p></div>
+  <div class="pgrid">
+    <div class="tile sl"><small>Plan 1</small><h3>Inspection</h3><ul><li>Scheduled check-ups by running hours</li><li>Parts and repairs quoted as they come up</li><li>MOM air receiver due-date reminder</li></ul></div>
+    <div class="tile sl"><small>Plan 2</small><h3>Maintenance</h3><ul><li>Oil, filters and separator included</li><li>Breakdown labour at a discount</li><li>MOM air receiver due-date reminder</li></ul></div>
+    <div class="tile sl"><small>Plan 3</small><h3>Full cover</h3><ul><li>Servicing parts and breakdown labour included</li><li>Contract customers are served first</li><li>MOM air receiver due-date reminder</li></ul></div>
+  </div>
+  <p class="small" style="color:var(--fog)"><span class="tag">Draft*</span> Plan names and contents are a proposal for VACS to confirm.</p>
+  <p class="punch">We service what we sell, <span class="o">and what others sold you.</span></p>
+</div></section>
+
+<section class="checks" id="checks"><div class="wrap">
+  <span class="kick">Quick checks</span><h2>Four checks you can do today.</h2>
+  <div class="cgrid sl">
+    <a href="calculators.html#leaks"><small>01 · Stopwatch</small><h3>What are leaks costing me?</h3><span>Time the compressor with everything shut off. See the yearly cost.</span><span class="go">Check leaks →</span></a>
+    <a href="calculators.html#receiver"><small>02 · Certificate</small><h3>When is my air receiver due?</h3><span>MOM examination every 2 years. Enter the last date and see what's left.</span><span class="go">Check dates →</span></a>
+    <a href="calculators.html#running"><small>03 · Nameplate</small><h3>What does it cost to run?</h3><span>Motor size, hours and tariff give the yearly electricity bill.</span><span class="go">Check cost →</span></a>
+    <a href="calculators.html#sizing"><small>04 · Tool list</small><h3>What size should the next one be?</h3><span>List your air users and get the flow, pressure and motor size.</span><span class="go">Check size →</span></a>
+  </div>
+  <div class="caveat"><b>Estimates only.</b> Based on manufacturers' published data. Real figures vary case by case, especially with the age of the compressor. Speak to us for an accurate assessment.</div>
+</div></section>
+
 <section class="grant" id="grant"><div class="g">
   <div class="l sl">
     <span class="kick" style="color:#fff">Jaguar PM-VSD compressors</span>
@@ -254,10 +304,16 @@ footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:ce
   </div>
   <div class="r">
     <div class="fact sl"><b>70%</b><span>Up to 70% of the cost for SME manufacturers (SSIC 10 to 32), capped at S$30,000.</span></div>
-    <div class="fact sl"><b>10–100 HP</b><span>Ten Jaguar models are on the Energy Efficiency Grant pre-approved list.</span></div>
+    <div class="fact sl"><b>10–100 HP</b><span>Our full Jaguar range is ten models. All ten are on the Energy Efficiency Grant pre-approved list.</span></div>
     <div class="fact sl"><b>0.01 MPa</b><span>Pressure held steady within this band, so tools and machines get even air.</span></div>
     <div class="fact sl"><b id="days2">–</b><span>Days left before the grant closes on 31 March 2028.</span></div>
   </div>
+</div>
+<div class="range">
+  <h3>The full Jaguar range we sell</h3>
+  <p>Ten models. We hold the parts in Ubi and service every one ourselves.</p>
+  <div class="mwall sl"><div><b>LS-10P</b><i>10 HP</i><br><span>Compact, with dryer and tank*</span></div><div><b>LS-15P</b><i>15 HP</i><br><span>Compact, with dryer and tank*</span></div><div><b>LS-20P</b><i>20 HP</i><br><span>Compact, with dryer and tank*</span></div><div><b>LS-30P</b><i>30 HP</i><br><span>Compact, with dryer and tank*</span></div><div><b>ZLS15Hi+</b><i>15 HP</i><br><span>Low-speed PM-VSD</span></div><div><b>ZLS20Hi+</b><i>20 HP</i><br><span>Low-speed PM-VSD</span></div><div><b>ZLS30Hi+</b><i>30 HP</i><br><span>Low-speed PM-VSD</span></div><div><b>ZLS50Hi+</b><i>50 HP</i><br><span>Low-speed PM-VSD</span></div><div><b>ZLS75Hi+</b><i>75 HP</i><br><span>Low-speed PM-VSD</span></div><div><b>ZLS100Hi+</b><i>100 HP</i><br><span>Low-speed PM-VSD</span></div></div>
+  <p class="small" style="color:#8d98a3"><span class="tag">To confirm*</span> Types marked * to be confirmed against the Jaguar catalogue. Counts marked * were taken from the VACS job archive in November 2026.</p>
 </div></section>
 
 <section class="where" id="where"><div class="wrap">

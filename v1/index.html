@@ -145,6 +145,26 @@ footer a{color:#c9d8e6;text-decoration:none;display:block;margin-bottom:6px}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 .steps .step.rv:nth-child(2){transition-delay:.18s}.steps .step.rv:nth-child(3){transition-delay:.36s}.steps .step.rv:nth-child(4){transition-delay:.54s}
+
+.plans .card h3{color:var(--blue-d);font-size:1.5rem;margin-bottom:6px}
+.plans .card ul{margin:12px 0 0;padding-left:18px;font-size:.95rem;color:#33404c;display:grid;gap:6px}
+.plans .card .for{font-size:.9rem;color:var(--muted);margin:0}
+.ask{background:#fff;border-left:5px solid var(--orange);border-radius:var(--r);padding:22px 26px;margin-top:28px;box-shadow:0 10px 30px -18px rgba(0,65,125,.35)}
+.ask p{margin:0}.ask p+p{margin-top:8px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+.checks a{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;text-decoration:none;color:var(--ink);transition:border-color .3s,background .3s}
+.checks a:hover{border-color:var(--blue)}
+.checks h3{color:var(--blue-d)}
+.checks p{margin:0;font-size:.95rem;color:#4a5560}
+.checks .go{display:inline-block;margin-top:12px;color:var(--blue);font-weight:600;font-size:.95rem}
+.caveat{background:#fff3ea;border-left:5px solid var(--orange);border-radius:12px;padding:14px 18px;font-size:.9rem;margin-top:22px}
+.range{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;margin-top:26px;box-shadow:0 10px 30px -18px rgba(0,65,125,.35)}
+.range .sc{overflow-x:auto}
+.range table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:420px}
+.range th,.range td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.range th{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.range tr:last-child td{border-bottom:0}
+@media (max-width:900px){.checks{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.card,.btn{transition:none}}
 
 @media (max-width:900px){
@@ -168,7 +188,7 @@ footer a{color:#c9d8e6;text-decoration:none;display:block;margin-bottom:6px}
 
 <header class="site"><div class="wrap">
   <a href="#top"><img src="../assets/vacs-logo.svg" alt="VACS Compressors"></a>
-  <nav><a href="#how">How we work</a><a href="#services">Services</a><a href="#jaguar">New compressors and grant</a><a href="#stories">Stories</a><a href="#team">Our team</a></nav>
+  <nav><a href="#how">How we work</a><a href="#services">Services</a><a href="#plans">Plans</a><a href="calculators.html">Calculators</a><a href="#jaguar">New compressors and grant</a><a href="#stories">Stories</a></nav>
   <a class="btn sm" href="#contact">Book a free health check</a>
 </div></header>
 
@@ -193,13 +213,13 @@ footer a{color:#c9d8e6;text-decoration:none;display:block;margin-bottom:6px}
     <a href="#contact"><small>WhatsApp</small><b>Send a nameplate photo</b></a>
     <a href="#contact"><small>Visit the workshop</small><b>Ubi Road 3</b></a>
   </div>
-  <div class="certs"><span>We service about 24 brands</span><span>bizSAFE Level 3</span><span>Sole Singapore distributor for Jaguar</span><span>Jaguar models on the EEG pre-approved list</span></div>
+  <div class="certs"><span>We service about 24 brands</span><span>bizSAFE Level 3</span><span>Sole Singapore distributor for Jaguar</span><span>Jaguar models on the EEG pre-approved list</span><span>Over 11,000 job reports on file since 2001*</span></div>
 </div></section>
 
 <section class="mist"><div class="wrap">
   <div class="narrow center"><span class="eyebrow">What we see every week</span><h2>Three expensive mistakes, and how to check for them</h2><p class="lede">None of these are your fault. Nobody explains them when you buy.</p></div>
   <div class="cards">
-    <div class="card rv"><div class="q">"Bigger is safer."</div><p class="truth">Buyers often add 20 to 30% on top of what they need, sometimes 50%. An oversized compressor switches on and off all day, makes more water in your lines and wastes power. We inspected one system running at 8% efficiency.</p><p class="fix"><b>How to check:</b> we measure how much air you actually use over a working week.</p></div>
+    <div class="card rv"><div class="q">"Bigger is safer."</div><p class="truth">Buyers often add 20 to 30% on top of what they need, sometimes 50%. An oversized compressor switches on and off all day, makes more water in your lines and wastes power. We inspected one system running at 8% efficiency.</p><p class="fix"><b>How to check:</b> we measure how much air you actually use over a working week. For a first estimate, try the <a href="calculators.html#sizing">sizing calculator</a>.</p></div>
     <div class="card rv"><div class="q">"It's under warranty, so it doesn't need servicing."</div><p class="truth">Warranty covers faults in the machine. It doesn't replace oil, filters and separators. Skip those and the machine fails anyway, and the repair bill is yours.</p><p class="fix"><b>How to check:</b> look at the run hours on the controller and the date of the last service.</p></div>
     <div class="card rv"><div class="q">"It just shows a code and stops."</div><p class="truth">The controller is telling you exactly what's wrong. If no one on site can read it, a small fault turns into a long stoppage.</p><p class="fix"><b>How to check:</b> send us a photo of the screen. We'll tell you what it means.</p></div>
   </div>
@@ -227,12 +247,34 @@ footer a{color:#c9d8e6;text-decoration:none;display:block;margin-bottom:6px}
   </div>
 </div></section>
 
+<section id="plans"><div class="wrap plans">
+  <div class="narrow center"><span class="eyebrow">Service plans</span><h2>Choose how much you want us to look after</h2><p class="lede">Every plan covers any brand, comes with a written report after each visit, and includes a reminder before your air receiver's MOM inspection is due.</p></div>
+  <div class="cards">
+    <div class="card rv"><h3>Inspection</h3><p class="for">For a machine you mostly look after yourself.</p><ul><li>Scheduled check-ups by running hours</li><li>Oil, filters and repairs quoted as they come up</li></ul></div>
+    <div class="card rv"><h3>Maintenance</h3><p class="for">For owners who want a fixed, predictable service cost.</p><ul><li>Oil, filters and separator included</li><li>Breakdown labour at a discount</li></ul></div>
+    <div class="card rv"><h3>Full cover</h3><p class="for">For factories where air stopping means work stopping.</p><ul><li>Servicing parts and breakdown labour included</li><li>Contract customers are served first</li></ul></div>
+  </div>
+  <p class="micro center" style="margin-top:18px"><span class="tag">Draft*</span> Plan names and contents are a proposal for VACS to confirm. Price is quoted after the free health check.</p>
+  <div class="ask rv"><p><b>A question worth asking any seller.</b> A price and a delivery date is not a service plan. Before you buy, ask who holds the parts, who sends the technician, and who will still know your machine in ten years.</p><p>We service what we sell, and what others sold you.</p></div>
+</div></section>
+
+<section id="checks" class="mist"><div class="wrap">
+  <div class="narrow center"><span class="eyebrow">Check the numbers yourself</span><h2>Had a quote? Test it before you sign.</h2><p class="lede">Four free calculators. No sign-up to see the answer.</p></div>
+  <div class="checks">
+    <a class="rv" href="calculators.html#running"><h3>What will it cost to run, and will a new one pay for itself?</h3><p>Enter the motor size, your hours and your electricity price. See the yearly bill, the saving from a variable-speed machine and how long it takes to pay back, with and without the grant.</p><span class="go">Open the running cost calculator</span></a>
+    <a class="rv" href="calculators.html#sizing"><h3>Is the size I was quoted right for me?</h3><p>List what uses air in your factory. Get the air flow, pressure and motor size you actually need, so you can compare it with the quote.</p><span class="go">Open the sizing calculator</span></a>
+    <a class="rv" href="calculators.html#leaks"><h3>What are leaks costing me?</h3><p>A two-minute test with a stopwatch shows how much of your air, and your electricity bill, is going out through leaks.</p><span class="go">Open the leak calculator</span></a>
+    <a class="rv" href="calculators.html#receiver"><h3>When is my air tank due for inspection?</h3><p>Check whether your air receiver needs MOM registration and when the next examination is due.</p><span class="go">Open the MOM date checker</span></a>
+  </div>
+  <div class="caveat"><b>Estimates only.</b> Based on manufacturers' published data. Real figures vary case by case, especially with the age of the compressor. Speak to us for an accurate assessment.</div>
+</div></section>
+
 <section id="jaguar"><div class="wrap">
   <div class="grant rv">
     <div>
       <span class="eyebrow" style="color:#bcd8f3">If you do need a new one</span>
       <h2>We'll size it properly first. If you're a manufacturer, up to 70% can be funded.</h2>
-      <p>We are the sole Singapore distributor for Jaguar energy-saving screw compressors. Ten models are on the government's Energy Efficiency Grant pre-approved list. We help with the paperwork, hold the parts here and service the machine ourselves.</p>
+      <p>We are the sole Singapore distributor for Jaguar energy-saving screw compressors. Our range is ten models, and all ten are on the government's Energy Efficiency Grant pre-approved list. We help with the paperwork, hold the parts here and service the machine ourselves.</p>
       <a class="btn" href="#contact">Check if you qualify</a>
       <p class="origin">Jaguar was founded in 1991 as a Taiwan-invested compressor maker in Xiamen. It is now a listed company specialising in permanent-magnet compressors. The grant is decided by the government; we help you apply.</p>
     </div>
@@ -241,6 +283,12 @@ footer a{color:#c9d8e6;text-decoration:none;display:block;margin-bottom:6px}
       <div class="fact"><b>10 models</b><span>from 10 to 100 HP on the pre-approved list</span></div>
       <div class="fact dead"><b>31 March 2028</b><span>last day of the grant</span></div>
     </div>
+  </div>
+  <div class="range rv">
+    <h3>The full Jaguar range we sell</h3>
+    <p>Ten models. We recommend one only after measuring what you use, and we'll tell you if a smaller one will do.</p>
+    <div class="sc"><table><thead><tr><th>Model</th><th>Size</th><th>Type</th></tr></thead><tbody><tr><td><b>LS-10P</b></td><td>10 HP</td><td>Compact, with dryer and tank*</td></tr><tr><td><b>LS-15P</b></td><td>15 HP</td><td>Compact, with dryer and tank*</td></tr><tr><td><b>LS-20P</b></td><td>20 HP</td><td>Compact, with dryer and tank*</td></tr><tr><td><b>LS-30P</b></td><td>30 HP</td><td>Compact, with dryer and tank*</td></tr><tr><td><b>ZLS15Hi+</b></td><td>15 HP</td><td>Low-speed PM-VSD</td></tr><tr><td><b>ZLS20Hi+</b></td><td>20 HP</td><td>Low-speed PM-VSD</td></tr><tr><td><b>ZLS30Hi+</b></td><td>30 HP</td><td>Low-speed PM-VSD</td></tr><tr><td><b>ZLS50Hi+</b></td><td>50 HP</td><td>Low-speed PM-VSD</td></tr><tr><td><b>ZLS75Hi+</b></td><td>75 HP</td><td>Low-speed PM-VSD</td></tr><tr><td><b>ZLS100Hi+</b></td><td>100 HP</td><td>Low-speed PM-VSD</td></tr></tbody></table></div>
+    <p class="micro" style="margin:14px 0 0"><span class="tag">To confirm*</span> Types marked * to be confirmed against the Jaguar catalogue. Want a rough payback first? Use the <a href="calculators.html#running">running cost calculator</a>.</p>
   </div>
 </div></section>
 
@@ -287,7 +335,7 @@ footer a{color:#c9d8e6;text-decoration:none;display:block;margin-bottom:6px}
 
 <footer><div class="wrap">
   <div><span class="plate"><img src="../assets/vacs-logo.svg" alt="VACS Compressors"></span><p>Straight answers on compressed air. Since 1993.</p><p>Vincent Air Compressor Services Pte Ltd<br>Blk 3028A Ubi Road 3, #01-88, Singapore 408657</p></div>
-  <div><h4>Services</h4><a href="#services">Maintenance contracts</a><a href="#services">Breakdown repair</a><a href="#services">Air receiver inspection</a><a href="#jaguar">Jaguar and the EEG grant</a></div>
+  <div><h4>Services</h4><a href="#services">Maintenance contracts</a><a href="#services">Breakdown repair</a><a href="#plans">Service plans</a><a href="calculators.html">Calculators</a><a href="#jaguar">Jaguar and the EEG grant</a></div>
   <div><h4>Contact</h4><a href="tel:+6567423995">Hotline 6742 3995</a><a href="mailto:vinair@singnet.com.sg">vinair@singnet.com.sg</a><a href="#contact">Book a free health check</a></div>
 </div><p class="note">Draft mockup for review. Photos are placeholders from Wikimedia Commons (credits in /mockups/assets/CREDITS.md). Figures and stories marked * are examples and will be replaced with real VACS data. Grant terms as published by the Singapore government, checked November 2026.</p></footer>
 

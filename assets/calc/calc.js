@@ -1,4 +1,4 @@
-/* VACS calculators. Pure functions, no DOM. Spec: v4/CALCULATOR-SPEC.md. Tests: tests/calc.test.js */
+/* VACS calculators. Pure functions, no DOM. Spec: assets/calc/CALCULATOR-SPEC.md. Tests: tests/calc.test.js */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.VACSCalc = factory();
